@@ -112,3 +112,7 @@ footer .puzzle{width:42px}
   85%{transform:translate(0,0)}
  }
 }
+.institute{text-wrap:balance}
+.institute span:last-child{white-space:nowrap}
+footer .institute{max-width:60%;text-align:center}
+@media(max-width:800px){footer .institute{max-width:100%;text-align:left}}
