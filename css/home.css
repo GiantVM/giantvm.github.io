@@ -93,7 +93,8 @@ figure{width:min(100%,515px);margin:auto}.block{padding:55px 0}.detail{margin-to
 .puzzle{
  display:grid;width:52px;aspect-ratio:1;isolation:isolate;
  transform:translateY(-4%) scaleY(.81);
- filter:drop-shadow(0 5px 3px #1637752e);
+ background:transparent;
+ filter:drop-shadow(0 2px 2px rgb(22 55 117 / 4%));
 }
 footer .puzzle{width:46px}
 .puzzle span{
