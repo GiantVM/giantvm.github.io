@@ -76,7 +76,12 @@
 </div></section>
 <section class="wrap block" id="code"><div class="label"><i></i><span data-zh="源代码">Source code</span></div>
 <h2 data-zh="从 LTS 分支开始">Start with the LTS branch</h2>
-<p data-zh="x86 和 Arm 使用以下两个仓库的 LTS 分支。GiantVM 也支持 RISC-V，目前需要定制内核。">For x86 and Arm, use the LTS branches of both repositories below. GiantVM also supports RISC-V with a custom kernel.</p>
+<p data-zh="x86-64、Arm64 和 RISC-V 64 位平台共用以下两个仓库的 LTS 分支。">Use the same LTS branches of GVM-kernel and GVM-qemu for x86-64, Arm64 and 64-bit RISC-V.</p>
+<details class="titan">
+<summary data-zh="RISC-V · Milk-V Titan 验证配置">RISC-V · Tested on Milk-V Titan</summary>
+<p data-zh="两块 Titan 各运行 8 个 vCPU，Linux 虚拟机可见 16 个 vCPU 和两个 NUMA 节点。TCP 和 RDMA 均已通过跨机内存读写和远端磁盘中断测试。单机双实例可用 SHM 直接共享内存。">Two Titan boards each run 8 vCPUs. Linux sees 16 vCPUs across two NUMA nodes. We verified cross-host memory access and remote disk interrupts over both TCP and RDMA. On one board, two instances can share RAM directly with SHM.</p>
+<p><span data-zh="编译 QEMU 时启用">Configure QEMU with</span> <code>--enable-gvm</code><span data-zh="，启动时使用"> and run with</span> <code>-M virt,aia=none</code><span data-zh="。双机传输参数可选">. For two boards, select</span> <code>-gvm-transport tcp</code> <span data-zh="或">or</span> <code>-gvm-transport rdma</code><span data-zh="。">.</span></p>
+</details>
 <div class="source-map">
 <div class="source-bar">
 <div id="repos" role="group" aria-label="Repositories">

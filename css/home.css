@@ -128,6 +128,10 @@ footer .puzzle{width:46px}
 .institute span:last-child{white-space:nowrap}
 footer .institute{max-width:60%;text-align:center}
 @media(max-width:800px){footer .institute{max-width:100%;text-align:left}}
+.titan{margin-top:14px}
+.titan summary{cursor:pointer;color:var(--blue);font-weight:600}
+.titan p{max-width:78ch;margin-top:10px;font-size:16px;color:var(--muted)}
+.titan code{font-size:14px;letter-spacing:0;text-transform:none;white-space:nowrap}
 .source-map{margin-top:32px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .source-bar,#repos{display:flex;align-items:center}
 .source-bar{justify-content:space-between;background:var(--paper);border-bottom:1px solid var(--line);padding:14px 22px;gap:12px;flex-wrap:wrap}

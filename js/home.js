@@ -171,7 +171,7 @@ const sources = [
             ]],
             ['device/', 'Device notifications and shared sessions', '设备通知与共享会话', [
                 ['gvm-ioeventfd.c', 'Forward device notifications across hosts', '跨主机转发设备通知'],
-                ['gvm-shm.c', 'Pair two instances on one x86-64 or Arm64 host', '配对同一台 x86-64 或 Arm64 主机上的两个实例']
+                ['gvm-shm.c', 'Pair two instances on one machine', '配对同一台机器上的两个实例']
             ]]
         ]],
         ['arch/x86/kvm/gvm/', 'x86 · APIC and TSC', 'x86 · APIC 与 TSC', [
@@ -182,6 +182,11 @@ const sources = [
         ['arch/arm64/kvm/gvm/', 'Arm · GIC and KVM integration', 'Arm · GIC 与 KVM 接入', [
             ['gic.c', 'Route GIC interrupts', 'GIC 中断路由'],
             ['hooks.c', 'Connect Arm KVM to GiantVM', 'Arm KVM 接入点']
+        ]],
+        ['arch/riscv/kvm/gvm/', 'RISC-V · Hart startup and interrupts', 'RISC-V · 硬件线程启动与中断', [
+            ['arch.c', 'Route requests to the host running each hart', '将请求送到目标硬件线程所在的主机'],
+            ['hooks.c', 'Start harts, deliver interrupts and flush remote TLBs', '启动硬件线程、投递中断并刷新远端 TLB'],
+            ['irq-message.h', 'Define interrupt requests and replies', '定义中断请求与应答格式']
         ]]
     ],
     [
@@ -205,7 +210,8 @@ const sources = [
             ]],
             ['clock/', 'Clock synchronization', '分布式时钟同步', [
                 ['sync.c', 'Synchronize clocks across hosts', '跨主机时钟同步'],
-                ['fit.h', 'Estimate clock offset and drift', '估计时钟偏移和漂移']
+                ['fit.h', 'Estimate clock offset and drift', '估计时钟偏移和漂移'],
+                ['counter.c', 'Adjust virtual counter offsets on Arm and RISC-V', '调整 Arm 和 RISC-V 的虚拟计数器偏移']
             ]],
             ['control/', 'VM lifecycle', '虚拟机生命周期', [
                 ['lifecycle.c', 'Coordinate reset and shutdown', '协调重置和关机']
@@ -217,6 +223,9 @@ const sources = [
         ]],
         ['target/arm/gvm/', 'Arm · Virtual timer', 'Arm · 虚拟计时器', [
             ['timer.c', 'Adjust the Arm virtual counter', '调整 Arm 虚拟计数器']
+        ]],
+        ['target/riscv/gvm/', 'RISC-V · Virtual timer', 'RISC-V · 虚拟计时器', [
+            ['timer.c', 'Read the time counter and apply the guest offset', '读取时间计数器并设置虚拟机时钟偏移']
         ]]
     ]
 ];
