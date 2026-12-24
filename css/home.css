@@ -89,26 +89,39 @@ figure{width:min(100%,515px);margin:auto}.block{padding:55px 0}.detail{margin-to
 @media(max-width:1200px){.people{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:910px){.people{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.people{gap:0 12px;margin-top:22px}.people li{flex-direction:column;text-align:center;gap:8px;padding:16px 0}.people strong{font-size:15px}.email{font-size:11px}.people li div{max-width:100%}}
-/* Each piece shows its original region of the 338px GiantVM mark. */
-.puzzle{display:grid;width:48px;aspect-ratio:1;filter:drop-shadow(0 3px 3px #12398524)}
-footer .puzzle{width:42px}
-.puzzle span{
- grid-area:1/1;
- background:linear-gradient(145deg,#fff6,transparent 48%,#00389938),url(../images/logo.png) center/contain no-repeat;
- background-blend-mode:soft-light;
- clip-path:var(--piece);
- transform:translate(var(--x),var(--y));
- transition:transform .38s cubic-bezier(.22,.9,.3,1.25),filter .38s;
+/* The four top faces retain the outlines of the original 338px mark. */
+.puzzle{
+ display:grid;width:52px;aspect-ratio:1;isolation:isolate;
+ transform:translateY(-4%) scaleY(.81);
+ filter:drop-shadow(0 5px 3px #1637752e);
 }
+footer .puzzle{width:46px}
+.puzzle span{
+ grid-area:1/1;position:relative;
+ transform:translate(var(--x),var(--y));
+ filter:drop-shadow(0 1px 0 var(--edge)) drop-shadow(0 2px 0 var(--edge)) drop-shadow(0 3px 0 var(--edge));
+}
+.puzzle span::before,.puzzle span::after{
+ content:"";position:absolute;inset:0;clip-path:var(--piece);
+}
+.puzzle span::before{background:var(--rim)}
+.puzzle span::after{
+ transform:translateY(1.6%);
+ background:linear-gradient(145deg,var(--lit),var(--shade));
+}
+.puzzle span:nth-child(1){--lit:#d0f2ff;--shade:#368cf6;--edge:#3068c6;--rim:#eafaff}
+.puzzle span:nth-child(2){--lit:#51ccff;--shade:#0045d6;--edge:#043591;--rim:#a5e2ff;z-index:1}
+.puzzle span:nth-child(3){--lit:#318efa;--shade:#002985;--edge:#051d67;--rim:#67baff;z-index:2}
+.puzzle span:nth-child(4){--lit:#f3fcff;--shade:#71baff;--edge:#4985d4;--rim:white;z-index:1}
 .puzzle span:nth-child(1){--x:0%;--y:-1%;--piece:polygon(18% 39%,50% 6.8%,61% 18%,50.5% 28.7%,61.2% 39.4%,50.2% 50%,39.4% 39%,28.7% 49.7%)}
 .puzzle span:nth-child(2){--x:1%;--y:0%;--piece:polygon(61% 18%,93.2% 50%,82% 61%,71.3% 49.6%,60.7% 60.5%,50.2% 50%,61.2% 39.4%,50.5% 28.7%)}
 .puzzle span:nth-child(3){--x:0%;--y:1%;--piece:polygon(82% 61%,50% 93.2%,39.4% 82.5%,50% 71.5%,39% 61%,50.2% 50%,60.7% 60.5%,71.3% 49.6%)}
 .puzzle span:nth-child(4){--x:-1%;--y:0%;--piece:polygon(39.4% 82.5%,6.8% 50%,18% 39%,28.7% 49.7%,39.4% 39%,50.2% 50%,39% 61%,50% 71.5%)}
-@media(max-width:800px){.brand .puzzle{width:40px}}
+@media(max-width:800px){.brand .puzzle{width:44px}}
 @media(prefers-reduced-motion:no-preference){
  .brand:is(:hover,:focus-visible) .puzzle span{animation:assemble .85s ease-in-out}
  @keyframes assemble{
-  35%{transform:translate(calc(var(--x)*7),calc(var(--y)*7));filter:brightness(1.1)}
+  35%{transform:translate(calc(var(--x)*7),calc(var(--y)*7));translate:0 -2px}
   85%{transform:translate(0,0)}
  }
 }
