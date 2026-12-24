@@ -70,7 +70,7 @@ function showBuild(host) {
     const qemu = [
         'cd GVM-qemu', 'mkdir -p build && cd build',
         '../configure --target-list=' + spec.target + '-softmmu \\',
-        '  --enable-kvm --enable-rdma --enable-gvm',
+        '  --enable-kvm',
         'ninja -j4'
     ];
     if ($('#full-guide')) {

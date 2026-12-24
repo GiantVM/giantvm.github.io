@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="css/home.css?v=qr-dialog">
 <script defer src="js/home.js?v=qr-dialog"></script>
 <script defer src="js/launch.js?v=launch1"></script>
-<script defer src="js/build.js?v=launch2"></script>
+<script defer src="js/build.js?v=auto-kvm1"></script>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -154,7 +154,7 @@ git clone -b LTS https://github.com/GiantVM/GVM-qemu.git</pre>
 <label><input type="radio" name="vendor" value="INTEL" checked> Intel</label>
 <label><input type="radio" name="vendor" value="AMD"> AMD</label>
 </div>
-<label><input type="checkbox" id="config-rdma" checked> <span data-zh="包含 RDMA">Include RDMA</span></label>
+<label><input type="checkbox" id="config-rdma" checked> <span data-zh="内核支持 RDMA">Kernel RDMA</span></label>
 <button type="button" id="copy-config" aria-live="polite"><span data-zh="复制配置">Copy config</span></button>
 </div>
 <pre id="config-text"></pre>

@@ -6,7 +6,7 @@
 <title>Build GiantVM — LTS</title>
 <link rel="icon" href="images/logo.png">
 <link rel="stylesheet" href="css/home.css?v=isc-name">
-<script defer src="js/build.js?v=launch2"></script>
+<script defer src="js/build.js?v=auto-kvm1"></script>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -34,7 +34,7 @@
 <label><input type="radio" name="vendor" value="INTEL" checked> Intel</label>
 <label><input type="radio" name="vendor" value="AMD"> AMD</label>
 </div>
-<label><input type="checkbox" id="config-rdma" checked> <span data-zh="包含 RDMA">Include RDMA</span></label>
+<label><input type="checkbox" id="config-rdma" checked> <span data-zh="内核支持 RDMA">Kernel RDMA</span></label>
 <button type="button" id="copy-config" aria-live="polite"><span data-zh="复制配置">Copy config</span></button>
 </div>
 <pre id="config-text"></pre>
@@ -59,7 +59,8 @@ fi</pre>
 <p data-zh="确认版本号包含 gvm-lts，加载模块，并确保运行 QEMU 的用户可读写 /dev/kvm。">Check that the release contains gvm-lts, load the modules and verify that the QEMU user can read and write /dev/kvm.</p>
 <pre id="build-check"></pre>
 <h3 data-zh="构建启用 GiantVM 的 QEMU">Build QEMU with GiantVM enabled</h3>
-<p data-zh="回到第 01 步的父目录。即使只使用 TCP，编译此版 QEMU 也需要 librdmacm 和 libibverbs 开发库。最后两条命令应列出 kvm 加速器和 -gvm-transport 参数。">Return to the parent directory from step 01. This QEMU build needs the librdmacm and libibverbs development libraries even for TCP. The last two commands should list the kvm accelerator and the -gvm-transport option.</p>
+<p data-zh="回到第 01 步的父目录。以下命令为本机架构编译 QEMU，自动包含 GiantVM。TCP 和 SHM 无需 RDMA 开发库。若已安装 librdmacm 和 libibverbs 及其头文件，QEMU 会自动启用 RDMA。">Return to the parent directory from step 01. These commands build QEMU for the native architecture and include GiantVM automatically. TCP and SHM need no RDMA packages. QEMU enables RDMA when it finds both librdmacm and libibverbs with their headers.</p>
+<p data-zh="检查配置摘要中的 GiantVM support 和 RDMA support。最后两条命令应分别列出 kvm 和 -gvm-transport。启动普通单机 VM 时，即使已加载 kvm-gvm，也可直接使用原有的 QEMU 命令。">Check GiantVM support and RDMA support in the configure summary. The last two commands should list kvm and -gvm-transport respectively. For a regular single-host VM, use your usual QEMU command even with kvm-gvm loaded.</p>
 <pre id="build-qemu"></pre>
 <a class="guide-link" id="guest-link" href="./#guest-x86-ubuntu" data-zh="前往第 03 步，准备客户机 →">Continue to step 03 to prepare the guest →</a>
 </section>
