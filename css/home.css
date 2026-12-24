@@ -212,15 +212,25 @@ a.file-row:after{content:"↗";position:absolute;right:15px;color:var(--blue)}
 #build-guide{scroll-margin-top:14px}
 #build-guide h3,.build-choices,.config-set{margin:0 0 16px 38px}
 #build-guide h3{font-size:19px;margin-top:28px}
-.build-choices,.build-config{display:flex;gap:7px;flex-wrap:wrap}
+.build-choices{display:flex;gap:7px;flex-wrap:wrap}
 .build-choices{width:fit-content;padding:5px;border-radius:10px;background:var(--paper)}
 .build-choices a{border-radius:7px;padding:8px 16px;font-size:15px;font-weight:600}
 .build-choices a:hover{color:var(--blue)}
 .build-choices [aria-current=true]{color:white;background:var(--blue)}
-.config-set,.extra-config{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.config-set{align-items:flex-start;flex-direction:column}
-.extra-config{font-size:14px;color:var(--muted)}
-.extra-config[hidden]{display:none}
+#start #config-text{margin:0;padding:12px 16px;font:13px/1.5 monospace;background:transparent}
+.config-set{background:var(--paper);border-radius:10px;overflow:hidden}
+.config-tools,.config-tools div,.config-tools label{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.config-tools{padding:9px 16px;border-bottom:1px solid var(--line);font-size:14px}
+.config-tools div[hidden]{display:none}
+.config-tools label{gap:5px;cursor:pointer}
+.config-tools input{margin:0;accent-color:var(--blue)}
+#copy-config{margin-left:auto;color:var(--blue);font-weight:600}
+#copy-config:hover{text-decoration:underline}
+@media(max-width:500px){
+.config-tools,.config-tools div{gap:8px;font-size:13px}
+.config-tools{padding:9px 10px}
+#start #config-text{font-size:12px;padding:12px 10px}
+}
 #start .config-intro{margin-bottom:10px}
 .quick-build{margin:18px 0 18px 38px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .quick-build>div{display:flex;flex-direction:column;min-width:0}
@@ -235,10 +245,8 @@ a.file-row:after{content:"↗";position:absolute;right:15px;color:var(--blue)}
 @media(max-width:960px){.quick-build{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:800px){.quick-build,#full-guide{margin-left:0}}
 @media(max-width:500px){#quick-link{font-size:13px;max-width:96px;text-align:right}}
-.config-set code{font:13px/1.5 monospace;color:var(--ink);text-transform:none;letter-spacing:0;padding:4px 8px;background:var(--paper);border-radius:5px}
 #build-guide p{overflow-wrap:anywhere}
 @media(max-width:800px){
 #build-guide h3,.build-choices,.config-set{margin-left:0}
 .build-choices a{font-size:14px;padding:8px 10px}
-.config-set code{font-size:12px}
 }

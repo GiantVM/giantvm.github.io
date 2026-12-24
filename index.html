@@ -6,9 +6,9 @@
 <title>GiantVM — Distributed virtualization</title>
 <meta name="description" content="Run one unmodified Linux guest across multiple physical hosts with distributed QEMU and KVM.">
 <link rel="icon" href="images/logo.png">
-<link rel="stylesheet" href="css/home.css?v=quick">
+<link rel="stylesheet" href="css/home.css?v=config-text">
 <script defer src="js/home.js?v=quick"></script>
-<script defer src="js/build.js"></script>
+<script defer src="js/build.js?v=config-text"></script>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -116,10 +116,16 @@ git clone -b LTS https://github.com/GiantVM/GVM-qemu.git</pre>
 <a href="#build-riscv">RISC-V 64</a>
 </div>
 <p class="config-intro" data-zh="请确保 GVM-kernel/.config 已启用以下选项。">Enable these options in GVM-kernel/.config.</p>
-<div class="config-set" aria-live="polite">
-<div class="build-config" id="base-config"></div>
-<div class="extra-config" data-host="x86"><span data-zh="按 CPU 选择">Match your CPU</span><code>CONFIG_KVM_INTEL=m</code><span data-zh="或">or</span><code>CONFIG_KVM_AMD=m</code></div>
-<div class="extra-config"><span data-zh="仅 RDMA 需要">RDMA only</span><div class="build-config" id="rdma-config"></div></div>
+<div class="config-set">
+<div class="config-tools">
+<div data-host="x86">
+<label><input type="radio" name="vendor" value="INTEL" checked> Intel</label>
+<label><input type="radio" name="vendor" value="AMD"> AMD</label>
+</div>
+<label><input type="checkbox" id="config-rdma" checked> <span data-zh="包含 RDMA">Include RDMA</span></label>
+<button type="button" id="copy-config" aria-live="polite"><span data-zh="复制配置">Copy config</span></button>
+</div>
+<pre id="config-text"></pre>
 </div>
 <div class="quick-build">
 <div><h3 data-zh="主机内核">Host kernel</h3><pre id="build-kernel"></pre></div>
