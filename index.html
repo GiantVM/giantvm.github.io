@@ -6,8 +6,8 @@
 <title>GiantVM — Distributed virtualization</title>
 <meta name="description" content="Run one unmodified Linux guest across multiple physical hosts with distributed QEMU and KVM.">
 <link rel="icon" href="images/logo.png">
-<link rel="stylesheet" href="css/home.css?v=isc-name">
-<script defer src="js/home.js?v=quick"></script>
+<link rel="stylesheet" href="css/home.css?v=news1">
+<script defer src="js/home.js?v=arm-rv"></script>
 <script defer src="js/launch.js?v=launch1"></script>
 <script defer src="js/build.js?v=launch2"></script>
 </head>
@@ -15,7 +15,7 @@
 <header><div class="wrap bar">
 <div class="brand-pair"><a class="brand" href="#top"><span class="puzzle" aria-hidden="true"><span></span><span></span><span></span><span></span></span>GiantVM</a>
 <a class="isc-home" href="https://sc.sjtu.edu.cn/"><img src="images/isc-mark.svg" width="60" height="56" alt=""><span data-zh="可扩展计算研究所">Institute of Scalable Computing</span></a></div>
-<nav id="nav"><a href="#architecture" data-zh="架构">Architecture</a><a href="#platforms" data-zh="平台">Platforms</a><a href="#start" data-zh="快速开始">Get started</a><a href="#code" data-zh="源代码">Code</a><a href="#teaching" data-zh="教学">Teaching</a><a href="#research" data-zh="研究">Research</a><a href="#people" data-zh="团队">People</a></nav>
+<nav id="nav"><a href="#news" data-zh="动态">News</a><a href="#architecture" data-zh="架构">Architecture</a><a href="#platforms" data-zh="平台">Platforms</a><a href="#start" data-zh="快速开始">Get started</a><a href="#code" data-zh="源代码">Code</a><a href="#teaching" data-zh="教学">Teaching</a><a href="#research" data-zh="研究">Research</a><a href="#people" data-zh="团队">People</a></nav>
 <div class="tools"><button id="lang">中文</button><a class="github" href="https://github.com/GiantVM"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1 1.9 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6a4.6 4.6 0 0 1 1.3-3.2c-.1-.3-.6-1.5.1-3.2 0 0 1-.3 3.3 1.3a11.6 11.6 0 0 1 6 0c2.3-1.6 3.3-1.3 3.3-1.3.7 1.7.2 2.9.1 3.2a4.6 4.6 0 0 1 1.3 3.2c0 4.7-2.8 5.7-5.5 6 .5.4.9 1.1.9 2.2v3.2c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>GitHub ↗</a>
 <button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">☰</button></div></div></header>
 <main id="top">
@@ -62,6 +62,36 @@
 </svg>
 <figcaption><span data-zh="物理主机">Physical hosts</span><div id="counts" role="group" aria-label="Host count"><button>2</button><button aria-pressed="true">3</button><button>4</button></div><output aria-live="polite"></output></figcaption>
 </figure>
+</section>
+<section class="wrap news" id="news" aria-labelledby="news-title">
+<h2 id="news-title" data-zh="最新动态">News</h2>
+<ul>
+<li><a href="https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg05107.html">
+<time datetime="2026-12-22" data-zh="2026 年 12 月">Dec 2026</time>
+<span class="news-upstream" data-zh="上游贡献">Upstream</span>
+<strong data-zh="向 QEMU 社区提交 4 个 RFC 补丁，提议支持基于共享内存的 GiantVM">GiantVM submits a four-patch RFC to QEMU for shared memory support</strong><span aria-hidden="true">↗</span>
+</a></li>
+<li><a href="https://github.com/RVCK-Project/rvck/pull/571">
+<time datetime="2026-12-18" data-zh="2026 年 12 月">Dec 2026</time>
+<span class="news-upstream" data-zh="上游贡献">Upstream</span>
+<strong data-zh="向 RVCK 提交 PR #571，提议在 RISC-V KVM 中通过 TCP 和 RDMA 实现分布式共享内存">RVCK PR #571 proposes distributed shared memory over TCP and RDMA for RISC-V KVM</strong><span aria-hidden="true">↗</span>
+</a></li>
+<li><a href="https://mp.weixin.qq.com/s/GhsoyULjcNGEhDpRgx-a2Q">
+<time datetime="2026-12" data-zh="2026 年 12 月">Dec 2026</time>
+<span class="news-demo" data-zh="会议展示">Event</span>
+<strong data-zh="2026 RISC-V 产业发展大会｜TCLOUD 实验室现场演示 GiantVM">TCLOUD Lab demonstrates GiantVM at the 2026 RISC-V Industry Development Conference</strong><span aria-hidden="true">↗</span>
+</a></li>
+<li><a href="https://lore.kernel.org/all/20260605100031.834938-1-muliang.shou@sjtu.edu.cn/T/#t">
+<time datetime="2026-06-05" data-zh="2026 年 6 月">Jun 2026</time>
+<span class="news-upstream" data-zh="上游贡献">Upstream</span>
+<strong data-zh="在 Linux 内核邮件列表发布 GiantVM 共享内存方案的第二版 RFC 补丁">GiantVM submits shared memory patches to the Linux kernel mailing list as RFC v2</strong><span aria-hidden="true">↗</span>
+</a></li>
+<li><a href="https://kvm-forum.qemu.org/2025/">
+<time datetime="2025-09" data-zh="2025 年 9 月">Sep 2025</time>
+<span class="news-demo" data-zh="报告">Talk</span>
+<strong data-zh="团队在米兰举办的 KVM Forum 2025 上介绍 GiantVM">The team presents GiantVM at KVM Forum 2025 in Milan</strong><span aria-hidden="true">↗</span>
+</a></li>
+</ul>
 </section>
 <section class="tint" id="architecture"><div class="wrap block">
 <div class="label"><i></i><span data-zh="系统架构">Architecture</span></div>
@@ -210,13 +240,34 @@ git clone -b LTS https://github.com/GiantVM/GVM-qemu.git</pre>
 </div>
 </section>
 <section class="wrap block" id="research"><div class="label"><i></i><span data-zh="研究资料">Research</span></div>
+<div class="research-layout">
 <h2 data-zh="论文、演讲与演示">Papers, talks &amp; demos</h2>
+<div>
 <div class="rows">
 <a href="https://doi.org/10.1145/3381052.3381324"><small>VEE 2020</small><span>GiantVM: A Type-II Hypervisor Implementing Many-to-one Virtualization</span> ↗</a>
 <a href="slides/giantvm-kvm-forum-2025.pdf"><small>KVM FORUM 2025</small><span data-zh="GiantVM 演讲幻灯片">GiantVM presentation slides</span> ↗</a>
-<a href="video/giantvm-kvm-forum-25.mp4"><small>VIDEO</small><span data-zh="观看 KVM Forum 2025 演讲">Watch GiantVM at KVM Forum 2025</span> ↗</a>
+<a href="https://www.youtube.com/watch?v=-PmyK0QEftc"><small data-zh="完整演讲">Full talk</small><span data-zh="观看 KVM Forum 2025 演讲">Watch GiantVM at KVM Forum 2025</span> ↗</a>
 </div>
 <div class="more"><a href="slides.html" data-zh="全部幻灯片 →">All slides →</a><a href="videos.html" data-zh="全部视频 →">All videos →</a><a href="archive.html" data-zh="原站存档 →">Original site →</a></div>
+</div>
+<div class="demo-player" id="videos">
+<div id="demo-choices">
+<button id="arm-demo" aria-pressed="true" data-src="video/arm64-kunpeng-72u-en.mp4">Arm64</button>
+<button id="riscv-demo" aria-pressed="false" data-src="video/riscv64-4vcpu-en.mp4">RISC-V</button>
+<button id="boot-demo" aria-pressed="false" data-zh="系统启动" data-src="video/kvm_forum_v4.mp4">OS boot</button>
+<button id="sysbench-demo" aria-pressed="false" data-src="video/giantvm-demo2.mp4">sysbench</button>
+</div>
+<div>
+<video id="demo-video" src="video/arm64-kunpeng-72u-en.mp4" controls playsinline preload="metadata" aria-labelledby="arm-demo"></video>
+<div class="demo-info">
+<span id="demo-arm" data-zh="双机鲲鹏 920 · 72 个 vCPU">Kunpeng 920 · 2 hosts · 72 vCPUs</span>
+<span id="demo-riscv" data-zh="双机 RISC-V · 4 个 vCPU" hidden>RISC-V · 2 hosts · 4 vCPUs</span>
+<span id="demo-archive" data-zh="旧版演示 · Linux 4.x" hidden>Archived demo · Linux 4.x</span>
+<a href="video/arm64-kunpeng-72u-en.mp4" data-zh="打开原视频 ↗">Open video ↗</a>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section class="tint" id="people"><div class="wrap block">
 <div class="label"><i></i><span data-zh="团队">People</span></div>

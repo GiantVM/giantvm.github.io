@@ -266,3 +266,17 @@ sources.forEach((nodes, i) => {
         $('#repository').href = repo + '/tree/LTS';
     };
 });
+
+const player = $('#demo-video');
+buttons('#demo-choices').forEach((button, index) => {
+    button.onclick = () => {
+        if (button.getAttribute('aria-pressed') === 'true') return;
+        select('#demo-choices', index);
+        player.src = button.dataset.src;
+        player.setAttribute('aria-labelledby', button.id);
+        $('#demo-arm').hidden = index !== 0;
+        $('#demo-riscv').hidden = index !== 1;
+        $('#demo-archive').hidden = index < 2;
+        $('.demo-info a').href = button.dataset.src;
+    };
+});
