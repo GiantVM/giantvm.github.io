@@ -80,3 +80,12 @@ figure{width:min(100%,515px);margin:auto}.block{padding:55px 0}.detail{margin-to
 .controls button:hover{text-decoration:underline}
 #scene-title{margin-right:auto;color:var(--muted)}
 @media(max-width:800px){.controls{font-size:12px;gap:10px;padding:6px 10px}#topics button{padding:11px 4px;gap:8px}#topics strong{font-size:17px}#topics button span span{font-size:14px}#topics button[aria-pressed=true]:after{content:"↓"}}
+.people{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px;list-style:none;padding:0;margin:36px 0 0}
+.people li{display:flex;align-items:center;gap:14px;padding:22px 0;border-top:1px solid var(--line)}
+.portrait{display:grid;place-items:center;width:64px;height:64px;flex:none;object-fit:cover;object-position:center 30%;border-radius:50%;background:#e0eaff;color:#2452cc;font-size:20px;font-weight:600}
+.people strong{font-size:17px;letter-spacing:-.02em}
+.people strong a:after{content:" ↗";font-size:.8em;color:var(--blue)}
+.email{display:block;color:var(--muted);font-size:13px;margin-top:3px;overflow-wrap:anywhere}
+@media(max-width:1200px){.people{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:910px){.people{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.people{gap:0 12px;margin-top:22px}.people li{flex-direction:column;text-align:center;gap:8px;padding:16px 0}.people strong{font-size:15px}.email{font-size:11px}.people li div{max-width:100%}}
