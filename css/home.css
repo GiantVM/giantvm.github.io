@@ -48,6 +48,11 @@ h3{font-size:26px;line-height:1.25;letter-spacing:-.033em;margin-bottom:15px}
 #topics button[aria-pressed=true]:after{content:"→";font-size:20px}
 #research,#teaching{border-top:1px solid var(--line)}
 .rows a{display:grid;grid-template-columns:170px 1fr auto;gap:15px;padding:24px 0;border-bottom:1px solid var(--line);align-items:center;font-size:19px}
+@media(min-width:701px){
+#teaching .rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px)}
+#teaching .rows a{grid-template-columns:1fr auto;align-content:start;align-items:baseline;gap:10px 16px}
+#teaching .rows small{grid-column:1/-1}
+}
 .more{margin-top:30px;gap:26px;color:var(--blue);flex-wrap:wrap}
 .more a:hover{text-decoration:underline}
 footer{background:var(--ink);color:white;font-size:14px;padding:25px 0}
