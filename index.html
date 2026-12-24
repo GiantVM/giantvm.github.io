@@ -77,9 +77,15 @@
 <section class="wrap block" id="code"><div class="label"><i></i><span data-zh="源代码">Source code</span></div>
 <h2 data-zh="从 LTS 分支开始">Start with the LTS branch</h2>
 <p data-zh="x86 和 Arm 使用以下两个仓库的 LTS 分支。GiantVM 也支持 RISC-V，目前需要定制内核。">For x86 and Arm, use the LTS branches of both repositories below. GiantVM also supports RISC-V with a custom kernel.</p>
-<div class="repos">
-<a href="https://github.com/GiantVM/GVM-kernel/tree/LTS"><small>01 / KERNEL</small><h3>GVM-kernel ↗</h3><p data-zh="KVM 模块、中断路由、共享内存与 DMA。">KVM module, interrupt routing, shared memory and DMA.</p></a>
-<a href="https://github.com/GiantVM/GVM-qemu/tree/LTS"><small>02 / USERSPACE</small><h3>GVM-qemu ↗</h3><p data-zh="拓扑配置、设备聚合与分布式时钟同步。">Topology, device aggregation and clock synchronization.</p></a>
+<div class="source-map">
+<div class="source-bar">
+<div id="repos" role="group" aria-label="Repositories">
+<button aria-pressed="true" aria-controls="file-tree">GVM-kernel</button>
+<button aria-pressed="false" aria-controls="file-tree">GVM-qemu</button>
+</div>
+<a id="repository" href="https://github.com/GiantVM/GVM-kernel/tree/LTS"><span data-zh="查看仓库">View on GitHub</span> ↗</a>
+</div>
+<div id="file-tree"></div>
 </div></section>
 <section class="wrap block" id="research"><div class="label"><i></i><span data-zh="研究资料">Research</span></div>
 <h2 data-zh="论文、演讲与演示">Papers, talks & demos</h2>

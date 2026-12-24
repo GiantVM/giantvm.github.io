@@ -149,3 +149,106 @@ $('#replay').onclick = () => {
 $('#lang').addEventListener('click', motionControls);
 buttons('#topics').forEach((button, i) => button.addEventListener('click', () => showDemo(i)));
 showDemo(0);
+
+// Curated LTS entry points. Folder names end in a slash.
+const sources = [
+    [
+        ['virt/kvm/gvm/', 'Shared KVM code', 'KVM 公共代码', [
+            ['core.c', 'Connect KVM to the GiantVM module', 'KVM 与 GiantVM 模块的接口'],
+            ['module.c', 'Register the module and manage VM lifetime', '模块注册与虚拟机生命周期'],
+            ['dsm/', 'Distributed shared memory', '分布式共享内存', [
+                ['dsm.c', 'Coordinate guest memory access', '协调虚拟机内存访问'],
+                ['ivy.c', 'Maintain page coherence', '维护页面一致性'],
+                ['memslot.c', 'Manage guest memory regions', '管理虚拟机内存区域'],
+                ['dma.c', 'Handle DMA across hosts', '跨主机 DMA']
+            ]],
+            ['transport/', 'Interrupt routing and data transfer', '中断路由与数据传输', [
+                ['irq.c', 'Queue and deliver interrupts between instances', '实例间中断排队与投递'],
+                ['channel.c', 'Manage communication channels', '通信通道管理'],
+                ['channel-rdma.c', 'Transfer control messages over RDMA', '通过 RDMA 传输控制消息'],
+                ['ktcp.c', 'TCP transport for DSM', 'DSM 的 TCP 传输'],
+                ['krdma.c', 'RDMA transport for DSM', 'DSM 的 RDMA 传输']
+            ]],
+            ['device/', 'Device notifications and shared sessions', '设备通知与共享会话', [
+                ['gvm-ioeventfd.c', 'Forward device notifications across hosts', '跨主机转发设备通知'],
+                ['gvm-shm.c', 'Pair two instances on one x86 machine', '配对同机运行的两个 x86 实例']
+            ]]
+        ]],
+        ['arch/x86/kvm/gvm/', 'x86 · APIC and TSC', 'x86 · APIC 与 TSC', [
+            ['apic.c', 'Route APIC interrupts', 'APIC 中断路由'],
+            ['tsc.c', 'Adjust the virtual time stamp counter', '调整虚拟时间戳计数器'],
+            ['hooks.c', 'Connect x86 KVM to GiantVM', 'x86 KVM 接入点']
+        ]],
+        ['arch/arm64/kvm/gvm/', 'Arm · GIC and KVM integration', 'Arm · GIC 与 KVM 接入', [
+            ['gic.c', 'Route GIC interrupts', 'GIC 中断路由'],
+            ['hooks.c', 'Connect Arm KVM to GiantVM', 'Arm KVM 接入点']
+        ]]
+    ],
+    [
+        ['gvm/', 'Shared QEMU code', 'QEMU 公共代码', [
+            ['core.c', 'Check KVM capabilities and start DSM', '检测 KVM 能力并启动 DSM'],
+            ['cpu.c', 'Manage virtual CPUs', '管理虚拟 CPU'],
+            ['topology.c', 'Assign vCPUs and configure NUMA', '分配虚拟 CPU 并配置 NUMA'],
+            ['gvm-irq.c', 'Set up kernel interrupt channels', '建立内核中断通道'],
+            ['router.c', 'Dispatch messages between instances', '分发实例间消息'],
+            ['transport/', 'RPC over TCP, RDMA or shared memory', 'TCP、RDMA 与共享内存 RPC', [
+                ['rpc.c', 'Match requests and replies', '匹配请求与响应'],
+                ['tcp.c', 'Send and receive framed messages', '收发消息帧'],
+                ['rdma.c', 'Manage RDMA queues and buffers', '管理 RDMA 队列与缓冲区'],
+                ['shm.c', 'Use shared memory on one machine', '同机共享内存通信']
+            ]],
+            ['device/', 'PCI device aggregation and DMA', 'PCI 设备聚合与 DMA', [
+                ['pci.c', 'Discover devices and expose them to the guest', '发现设备并呈现给虚拟机'],
+                ['rpc.c', 'Exchange PCI requests between hosts', '跨主机交换 PCI 请求'],
+                ['io.c', 'Forward PIO and MMIO', '转发 PIO 与 MMIO'],
+                ['dma.c', 'Map guest buffers for DMA', '映射 DMA 缓冲区']
+            ]],
+            ['clock/', 'Clock synchronization', '分布式时钟同步', [
+                ['sync.c', 'Synchronize clocks across hosts', '跨主机时钟同步'],
+                ['fit.h', 'Estimate clock offset and drift', '估计时钟偏移和漂移']
+            ]],
+            ['control/', 'VM lifecycle', '虚拟机生命周期', [
+                ['lifecycle.c', 'Coordinate reset and shutdown', '协调重置和关机']
+            ]]
+        ]],
+        ['target/i386/gvm/', 'x86 · Clock and compatibility', 'x86 · 时钟与兼容路径', [
+            ['gvm-tsc.c', 'Calibrate the virtual TSC', '校准虚拟 TSC'],
+            ['legacy.c', 'Support older KVM interrupt and clock paths', '兼容旧版 KVM 的中断与时钟路径']
+        ]],
+        ['target/arm/gvm/', 'Arm · Virtual timer', 'Arm · 虚拟计时器', [
+            ['timer.c', 'Adjust the Arm virtual counter', '调整 Arm 虚拟计数器']
+        ]]
+    ]
+];
+
+function sourceRows(nodes, repo, prefix = '') {
+    return nodes.map(([name, en, cn, children]) => {
+        const path = prefix + name;
+        const url = repo + (children ? '/tree/LTS/' : '/blob/LTS/') + path;
+        const row = '<span class="filename">' + name + '</span><span class="purpose" data-zh="' + cn + '">' + en + '</span>';
+        if (!children) return '<a class="file-row" href="' + url + '">' + row + '</a>';
+        const open = path === 'gvm/' || path === 'virt/kvm/gvm/';
+        return '<div class="folder"><details' + (open ? ' open' : '') +
+            '><summary class="file-row">' + row + '</summary><div class="children">' +
+            sourceRows(children, repo, path) + '</div></details>' +
+            '<a class="folder-link" aria-label="GitHub ' + path + '" href="' + url + '">↗</a></div>';
+    }).join('');
+}
+
+sources.forEach((nodes, i) => {
+    const repo = 'https://github.com/GiantVM/' + buttons('#repos')[i].textContent;
+    const panel = document.createElement('div');
+    panel.innerHTML = sourceRows(nodes, repo);
+    panel.hidden = i !== 0;
+    $('#file-tree').append(panel);
+    panel.querySelectorAll('[data-zh]').forEach(el => {
+        el.dataset.en = el.textContent;
+        labels.push(el);
+        if (zh()) el.textContent = el.dataset.zh;
+    });
+    buttons('#repos')[i].onclick = () => {
+        select('#repos', i);
+        [...$('#file-tree').children].forEach(child => child.hidden = child !== panel);
+        $('#repository').href = repo + '/tree/LTS';
+    };
+});
