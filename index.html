@@ -76,16 +76,15 @@
 </div></section>
 <section class="wrap" id="platforms">
 <h2 class="label"><i></i><span data-zh="支持的处理器架构">Supported architectures</span></h2>
-<div class="processors" id="processors" role="group" aria-label="CPU architecture">
-<button aria-pressed="true" aria-controls="guests-x86"><strong>x86-64</strong></button>
+<div class="processors">
+<div><strong>x86-64</strong></div>
 <!-- https://commons.wikimedia.org/wiki/File:Arm_logo_2025.svg -->
-<button aria-pressed="false" aria-controls="guests-arm"><img src="images/arm.svg" alt="Arm64"></button>
+<div><img src="images/arm.svg" alt="Arm64"></div>
 <!-- https://commons.wikimedia.org/wiki/File:RISC-V-logo.svg -->
-<button aria-pressed="false" aria-controls="guests-riscv"><img src="images/riscv.svg" alt="RISC-V 64"></button>
+<div><img src="images/riscv.svg" alt="RISC-V 64"></div>
 </div>
-<div class="guest-list" aria-live="polite">
+<div class="guest-list">
 <h3 data-zh="支持的客户机系统">Supported guests</h3>
-<div id="guests-x86">
 <ul>
 <li><img src="images/guests/ubuntu.svg" alt=""><span>Ubuntu Server</span></li>
 <li><img src="images/guests/debian.svg" alt=""><span>Debian</span></li>
@@ -97,30 +96,7 @@
 <li><img src="images/guests/multi.png" alt=""><span>Multikernel Linux<span data-zh="仅限 x86">x86 only</span></span></li>
 </ul>
 </div>
-<div id="guests-arm" hidden>
-<ul>
-<li><img src="images/guests/ubuntu.svg" alt=""><span>Ubuntu Server</span></li>
-<li><img src="images/guests/debian.svg" alt=""><span>Debian</span></li>
-<li><img src="images/guests/fed.svg" alt=""><span>Fedora Cloud</span></li>
-<li><img src="images/guests/centos.png" alt=""><span>CentOS Stream</span></li>
-<li><img src="images/guests/oe.ico" alt=""><span>openEuler</span></li>
-<li><img src="images/guests/rh.ico" alt=""><span>RHEL</span></li>
-<li><img src="images/guests/sel.svg" alt=""><span>seL4</span></li>
-</ul>
-</div>
-<div id="guests-riscv" hidden>
-<ul>
-<li><img src="images/guests/ubuntu.svg" alt=""><span>Ubuntu Server</span></li>
-<li><img src="images/guests/debian.svg" alt=""><span>Debian</span></li>
-<li><img src="images/guests/fed.svg" alt=""><span>Fedora Cloud</span></li>
-<li><img src="images/guests/centos.png" alt=""><span>CentOS Stream</span></li>
-<li><img src="images/guests/oe.ico" alt=""><span>openEuler</span></li>
-<li><img src="images/guests/rh.ico" alt=""><span>RHEL</span></li>
-<li><img src="images/guests/sel.svg" alt=""><span>seL4</span></li>
-</ul>
-</div>
-</div>
-<p data-zh="选择架构查看客户机系统。运行同一台虚拟机的所有主机须与客户机架构一致。">Select an architecture to see its guests. All hosts and the guest in a VM must share the same CPU architecture.</p>
+<p data-zh="同一台虚拟机的所有主机和客户机须使用相同的处理器架构。">All hosts and the guest in a VM must share the same CPU architecture.</p>
 </section>
 <section class="wrap block" id="start">
 <div class="label"><i></i><span data-zh="快速开始">Get started</span></div>

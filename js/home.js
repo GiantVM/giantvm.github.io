@@ -7,15 +7,6 @@ function select(group, index) {
     buttons(group).forEach((button, i) => button.setAttribute('aria-pressed', i === index));
 }
 
-buttons('#processors').forEach((button, index) => {
-    button.onclick = () => {
-        select('#processors', index);
-        document.querySelectorAll('.guest-list > div').forEach(list => {
-            list.hidden = list.id !== button.getAttribute('aria-controls');
-        });
-    };
-});
-
 function draw(count) {
     const positions = {
         2: [[164,304],[436,304]],

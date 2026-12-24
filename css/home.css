@@ -131,8 +131,7 @@ footer .institute{max-width:60%;text-align:center}
 #platforms{border-block:1px solid var(--line);padding:38px 0;text-align:center}
 #platforms h2{justify-content:center;margin:0}
 .processors{display:grid;grid-template-columns:repeat(3,1fr);max-width:960px;margin:12px auto 24px}
-.processors button{display:flex;align-items:center;justify-content:center;min-width:0;height:clamp(72px,10vw,110px);border-bottom:2px solid var(--line)}
-.processors button:hover,.processors button[aria-pressed=true]{border-color:var(--blue)}
+.processors > div{display:flex;align-items:center;justify-content:center;min-width:0;height:clamp(72px,10vw,110px);border-bottom:2px solid var(--line)}
 .guest-list{margin-bottom:16px}.guest-list h3{font-size:18px}
 .guest-list ul{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;max-width:960px;list-style:none;padding:0;margin:20px auto}
 .guest-list li{flex:0 0 calc(25% - 9px);display:flex;gap:14px;align-items:center;text-align:left;background:var(--paper);padding:16px;border-radius:10px;font-size:16px;font-weight:600;line-height:1.35}
@@ -142,7 +141,7 @@ footer .institute{max-width:60%;text-align:center}
 @media(max-width:1000px){.guest-list li{flex-basis:calc(33.333% - 8px)}}
 .processors strong{font:750 clamp(21px,4.6vw,52px)/1 Arial,sans-serif;letter-spacing:-.06em;color:#243857}
 .processors img{width:49%;max-width:152px}
-.processors button:last-child img{width:76%;max-width:224px}
+.processors > div:last-child img{width:76%;max-width:224px}
 #platforms p{font-size:14px;text-wrap:balance}
 #start{padding-bottom:0}
 #start details{border-bottom:1px solid var(--line)}
