@@ -207,3 +207,21 @@ a.file-row:after{content:"↗";position:absolute;right:15px;color:var(--blue)}
 @media(min-width:801px) and (max-width:920px){.github{font-size:0;padding-left:12px}.tools{gap:14px}}
 .guest-list img[src$="sel.svg"]{width:46px}
 .guest-list img[src$="multi.png"]{transform:scale(1.35)}
+
+/* Host-specific build instructions */
+#build-guide{scroll-margin-top:14px}
+#build-guide h3,.build-choices,.build-config{margin:0 0 16px 38px}
+#build-guide h3{font-size:19px;margin-top:28px}
+.build-choices,.build-config{display:flex;gap:7px;flex-wrap:wrap}
+.build-choices{width:fit-content;padding:5px;border-radius:10px;background:var(--paper)}
+.build-choices a{border-radius:7px;padding:8px 16px;font-size:15px;font-weight:600}
+.build-choices a:hover{color:var(--blue)}
+.build-choices [aria-current=true]{color:white;background:var(--blue)}
+.build-config{max-width:850px}
+.build-config code{font:13px/1.5 monospace;color:var(--ink);text-transform:none;letter-spacing:0;padding:4px 8px;background:var(--paper);border-radius:5px}
+#build-guide p{overflow-wrap:anywhere}
+@media(max-width:800px){
+#build-guide h3,.build-choices,.build-config{margin-left:0}
+.build-choices a{font-size:14px;padding:8px 10px}
+.build-config code{font-size:12px}
+}

@@ -6,8 +6,8 @@
 <title>GiantVM — Distributed virtualization</title>
 <meta name="description" content="Run one unmodified Linux guest across multiple physical hosts with distributed QEMU and KVM.">
 <link rel="icon" href="images/logo.png">
-<link rel="stylesheet" href="css/home.css?v=teaching">
-<script defer src="js/home.js?v=guest-access"></script>
+<link rel="stylesheet" href="css/home.css?v=build-guide">
+<script defer src="js/home.js?v=build-guide"></script>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -107,16 +107,47 @@
 <pre>git clone -b LTS https://github.com/GiantVM/GVM-kernel.git
 git clone -b LTS https://github.com/GiantVM/GVM-qemu.git</pre>
 </details>
-<details>
-<summary><b>02</b><span data-zh="准备主机内核与 QEMU">Prepare the host kernel and QEMU</span></summary>
-<p data-zh="在每台主机上启用硬件虚拟化，按平台配置并安装支持 KVM 的 GVM 内核及模块。启动新内核后加载 kvm-gvm，确认可以访问 /dev/kvm。">Enable hardware virtualization on each host. Configure and install the GVM kernel and modules with KVM enabled for your platform. Boot that kernel, load kvm-gvm and check access to /dev/kvm.</p>
-<pre>sudo modprobe kvm-gvm
-ls -l /dev/kvm</pre>
-<p data-zh="构建启用 GiantVM 的 QEMU。">Build QEMU with GiantVM enabled.</p>
-<pre>cd GVM-qemu
-mkdir -p build &amp;&amp; cd build
-../configure --enable-kvm --enable-gvm
-ninja</pre>
+<details id="build-guide">
+<summary><b>02</b><span data-zh="编译主机内核与 QEMU">Build the host kernel and QEMU</span></summary>
+<div class="build-choices">
+<a href="#build-x86" aria-current="true">x86-64</a>
+<a href="#build-arm64">Arm64</a>
+<a href="#build-riscv">RISC-V 64</a>
+</div>
+<p data-zh="在每台主机上按顺序执行。以下命令在目标架构上原生编译，从第 01 步的两个仓库所在目录开始。">Build natively on each host. Run the commands in order, starting in the directory containing both repositories from step 01.</p>
+<p data-host="x86" data-zh="在固件中启用 Intel VT-x 或 AMD-V。将 KVM 和处理器厂商驱动编成模块，启动后只加载与主机匹配的驱动。">Enable Intel VT-x or AMD-V in firmware. Build KVM and the CPU vendor drivers as modules. Load the matching driver after boot.</p>
+<p data-host="arm64" hidden data-zh="主机需要 EL2。此版 Arm64 只支持内置 KVM。GiantVM 仍单独加载。">The host needs EL2. On Arm64 this kernel builds KVM into the kernel image. GiantVM still loads as a separate module.</p>
+<p data-host="riscv" hidden data-zh="使用支持 H 扩展的 64 位处理器和支持 SBI 的 S 模式内核。保留主板的启动、存储和网卡驱动配置。">Use a 64-bit CPU with the H extension and an S-mode kernel with SBI support. Keep the boot, storage and network drivers for your board.</p>
+<div class="build-config" aria-live="polite"></div>
+<h3 data-zh="准备构建环境">Install build tools</h3>
+<p data-zh="以下以 Ubuntu 24.04 为例。当前 LTS 的 QEMU 即使只使用 TCP，也需要 librdmacm 和 libibverbs 开发包。">Example for Ubuntu 24.04. This QEMU branch requires the librdmacm and libibverbs development packages even for TCP-only use.</p>
+<pre>sudo apt update
+sudo apt install build-essential git bc bison flex libssl-dev libelf-dev \
+  dwarves cpio kmod rsync libncurses-dev python3-venv ninja-build pkg-config \
+  libglib2.0-dev libpixman-1-dev libfdt-dev zlib1g-dev \
+  librdmacm-dev libibverbs-dev</pre>
+<h3 data-zh="配置主机内核">Configure the host kernel</h3>
+<p data-zh="从当前主机的配置生成 .config。若两处均无配置，请先将适配该主机的配置保存为 GVM-kernel/.config。下面的命令用于新克隆的源码树。">Start with the running host’s configuration. If neither source exists, supply a board-compatible GVM-kernel/.config first. These commands assume a fresh clone.</p>
+<pre>cd GVM-kernel
+if [ -r "/boot/config-$(uname -r)" ]; then
+  cp "/boot/config-$(uname -r)" .config
+elif [ -r /proc/config.gz ]; then
+  zcat /proc/config.gz &gt; .config
+fi</pre>
+<p data-zh="启用模块、网络和虚拟化。构建系统会自动生成 kvm-gvm.ko，无需额外的 CONFIG_GVM 开关。以下示例同时启用 TCP 和 RDMA。">Enable modules, networking and virtualization. The build creates kvm-gvm.ko automatically without a separate CONFIG_GVM option. This example enables both TCP and RDMA.</p>
+<pre id="build-options"></pre>
+<p data-zh="y 表示编入内核，m 表示编成模块。如果输出与上方配置不同，请用 make menuconfig 检查依赖。仅用 TCP 时，可省略 INFINIBAND 和 INFINIBAND_ADDR_TRANS 两项。使用 RDMA 时还需启用网卡对应的驱动。">Here y means built-in and m means a loadable module. If the output differs from the settings above, check dependencies with make menuconfig. For TCP alone, omit the two INFINIBAND options. For RDMA, also enable the driver for your adapter.</p>
+<p data-host="riscv" hidden data-zh="Milk-V Titan 还需 CONFIG_ARCH_ULTRARISC=y、CONFIG_PCIE_ULTRARISC=y 和 CONFIG_PINCTRL_ULTRARISC_DP1000=y。启动时使用与主板匹配的 ultrarisc/dp1000-titan-v1.dtb。">Milk-V Titan also needs CONFIG_ARCH_ULTRARISC=y, CONFIG_PCIE_ULTRARISC=y and CONFIG_PINCTRL_ULTRARISC_DP1000=y. Boot with the matching ultrarisc/dp1000-titan-v1.dtb.</p>
+<h3 data-zh="编译并安装">Build and install</h3>
+<pre id="build-kernel"></pre>
+<p data-zh="若发行版提供 installkernel，可用下面的命令安装内核。否则请通过主机的引导程序部署上面列出的内核镜像。确认新内核有对应的 initramfs 和启动项，按需安装设备树，保留原有启动项，再重启进入新内核。">Use the command below if your distribution provides installkernel. Otherwise install the image listed above with your host’s bootloader. Check the new initramfs and boot entry, install the device tree if needed, and retain the previous boot entry. Reboot into the new kernel.</p>
+<pre id="build-install"></pre>
+<h3 data-zh="重启后检查 KVM">Check KVM after reboot</h3>
+<p data-zh="确认版本号包含 gvm-lts，加载模块，并确保运行 QEMU 的用户可读写 /dev/kvm。">Check that the release contains gvm-lts, load the modules and verify that the QEMU user can read and write /dev/kvm.</p>
+<pre id="build-check"></pre>
+<h3 data-zh="构建启用 GiantVM 的 QEMU">Build QEMU with GiantVM enabled</h3>
+<p data-zh="回到第 01 步的父目录。最后两条命令应列出 kvm 加速器和 -gvm-transport 参数。">Return to the parent directory from step 01. The last two commands should list the kvm accelerator and the -gvm-transport option.</p>
+<pre id="build-qemu"></pre>
 </details>
 <details>
 <summary><b>03</b><span data-zh="分配 vCPU 并连接两台主机">Split the vCPUs and connect two hosts</span></summary>
