@@ -46,7 +46,7 @@ h3{font-size:26px;line-height:1.25;letter-spacing:-.033em;margin-bottom:15px}
 #topics b{font:14px Menlo,monospace}
 #topics button[aria-pressed=true]{color:var(--blue);border-color:var(--blue)}
 #topics button[aria-pressed=true]:after{content:"→";font-size:20px}
-#research{border-top:1px solid var(--line)}
+#research,#teaching{border-top:1px solid var(--line)}
 .rows a{display:grid;grid-template-columns:170px 1fr auto;gap:15px;padding:24px 0;border-bottom:1px solid var(--line);align-items:center;font-size:19px}
 .more{margin-top:30px;gap:26px;color:var(--blue);flex-wrap:wrap}
 .more a:hover{text-decoration:underline}
