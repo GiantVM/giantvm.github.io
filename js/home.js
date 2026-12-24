@@ -171,7 +171,7 @@ const sources = [
             ]],
             ['device/', 'Device notifications and shared sessions', '设备通知与共享会话', [
                 ['gvm-ioeventfd.c', 'Forward device notifications across hosts', '跨主机转发设备通知'],
-                ['gvm-shm.c', 'Pair two instances on one x86 machine', '配对同机运行的两个 x86 实例']
+                ['gvm-shm.c', 'Pair two instances on one x86-64 or Arm64 host', '配对同一台 x86-64 或 Arm64 主机上的两个实例']
             ]]
         ]],
         ['arch/x86/kvm/gvm/', 'x86 · APIC and TSC', 'x86 · APIC 与 TSC', [
@@ -195,7 +195,7 @@ const sources = [
                 ['rpc.c', 'Match requests and replies', '匹配请求与响应'],
                 ['tcp.c', 'Send and receive framed messages', '收发消息帧'],
                 ['rdma.c', 'Manage RDMA queues and buffers', '管理 RDMA 队列与缓冲区'],
-                ['shm.c', 'Use shared memory on one machine', '同机共享内存通信']
+                ['shm.c', 'Share guest RAM and message queues without DSM', '同机共享虚拟机内存和消息队列，绕过 DSM']
             ]],
             ['device/', 'PCI device aggregation and DMA', 'PCI 设备聚合与 DMA', [
                 ['pci.c', 'Discover devices and expose them to the guest', '发现设备并呈现给虚拟机'],
