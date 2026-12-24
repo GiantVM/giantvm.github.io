@@ -12,7 +12,7 @@
 <body>
 <header><div class="wrap bar">
 <a class="brand" href="#top"><span class="puzzle" aria-hidden="true"><span></span><span></span><span></span><span></span></span>GiantVM</a>
-<nav id="nav"><a href="#architecture" data-zh="架构">Architecture</a><a href="#platforms" data-zh="平台">Platforms</a><a href="#code" data-zh="源代码">Code</a><a href="#teaching" data-zh="教学">Teaching</a><a href="#research" data-zh="研究">Research</a><a href="#people" data-zh="团队">People</a></nav>
+<nav id="nav"><a href="#architecture" data-zh="架构">Architecture</a><a href="#platforms" data-zh="平台">Platforms</a><a href="#start" data-zh="快速开始">Get started</a><a href="#code" data-zh="源代码">Code</a><a href="#teaching" data-zh="教学">Teaching</a><a href="#research" data-zh="研究">Research</a><a href="#people" data-zh="团队">People</a></nav>
 <div class="tools"><button id="lang">中文</button><a class="github" href="https://github.com/GiantVM"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1 1.9 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6a4.6 4.6 0 0 1 1.3-3.2c-.1-.3-.6-1.5.1-3.2 0 0 1-.3 3.3 1.3a11.6 11.6 0 0 1 6 0c2.3-1.6 3.3-1.3 3.3-1.3.7 1.7.2 2.9.1 3.2a4.6 4.6 0 0 1 1.3 3.2c0 4.7-2.8 5.7-5.5 6 .5.4.9 1.1.9 2.2v3.2c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>GitHub ↗</a>
 <button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">☰</button></div></div></header>
 <main id="top">
@@ -21,7 +21,7 @@
 <div class="label"><i></i><span data-zh="开源分布式虚拟机监控器">Open-source hypervisor</span></div>
 <h1><span data-zh="多台主机，">Many hosts.</span><br><em data-zh="一台虚拟机。">One VM.</em></h1>
 <p data-zh="GiantVM 把多台物理机的处理器、内存和 I/O 设备聚合到一台虚拟机中，直接运行未经修改的 Linux。">GiantVM combines CPUs, memory, and I/O devices across physical machines into one virtual machine running unmodified Linux.</p>
-<div class="actions"><a class="primary" href="#architecture"><span data-zh="了解工作原理">How it works</span> ↓</a><a href="#code"><span data-zh="查看源码">View source</span> ↗</a></div>
+<div class="actions"><a class="primary" href="#architecture"><span data-zh="了解工作原理">How it works</span> ↓</a><a href="#start"><span data-zh="快速开始">Get started</span> ↓</a></div>
 </div>
 <figure>
 <svg id="diagram" viewBox="0 0 600 456" role="img" aria-label="One Linux virtual machine above a configurable group of physical hosts">
@@ -74,31 +74,84 @@
 <div class="controls"><span id="scene-title"></span><button id="motion"></button><button id="replay" data-zh="重播">Replay</button></div>
 </div></div>
 </div></section>
-<section class="wrap block" id="platforms">
-<div class="label"><i></i><span data-zh="平台兼容性">Platforms</span></div>
-<h2 data-zh="主机硬件与客户机系统">Host hardware &amp; guest systems</h2>
-<p data-zh="同一台虚拟机的主机和客户机使用相同的处理器架构。下表列出 LTS 实测配置，版本号指客户机内核。">Hosts and guests share the same CPU architecture. These LTS test results list the kernel running inside each VM.</p>
-<table>
-<thead><tr><th data-zh="架构">Architecture</th><th data-zh="主机硬件">Host hardware</th><th data-zh="客户机内核">Guest kernel</th><th data-zh="实测配置">Test configuration</th></tr></thead>
-<tbody>
-<tr><th scope="row">x86-64</th><td data-zh="支持 KVM 的服务器">KVM-capable servers</td><td>Linux 6.12</td><td data-zh="物理双机 · 64 vCPU · TCP 和 RDMA">Two hosts · 64 vCPUs · TCP and RDMA</td></tr>
-<tr><th scope="row">Arm64</th><td data-zh="华为 TaiShan 200（2280）· 鲲鹏 920">Huawei TaiShan 200 (2280) · Kunpeng 920</td><td>Linux 6.6.0</td><td data-zh="同机双实例 · 64 vCPU · TCP 和 RoCE 回环">Two instances on one host · 64 vCPUs · TCP and RoCE loopback</td></tr>
-<tr><th scope="row">RISC-V</th><td>Milk-V Titan V1.2 (RV64)</td><td>Linux 6.6.32-gvm-lts-riscv</td><td data-zh="双板 · 16 vCPU · TCP 和 RDMA">Two boards · 16 vCPUs · TCP and RDMA</td></tr>
-</tbody>
-</table>
+<section class="wrap" id="platforms">
+<h2 class="label"><i></i><span data-zh="支持的处理器架构">Supported architectures</span></h2>
+<div class="processors" id="processors" role="group" aria-label="CPU architecture">
+<button aria-pressed="true" aria-controls="guests-x86"><strong>x86-64</strong></button>
+<!-- https://commons.wikimedia.org/wiki/File:Arm_logo_2025.svg -->
+<button aria-pressed="false" aria-controls="guests-arm"><img src="images/arm.svg" alt="Arm64"></button>
+<!-- https://commons.wikimedia.org/wiki/File:RISC-V-logo.svg -->
+<button aria-pressed="false" aria-controls="guests-riscv"><img src="images/riscv.svg" alt="RISC-V 64"></button>
+</div>
+<div class="guest-list" aria-live="polite">
+<h3 data-zh="支持的客户机系统">Supported guests</h3>
+<div id="guests-x86">
+<ul>
+<li><img src="images/guests/ubuntu.svg" alt=""><span>Ubuntu Server<span>24.04.5 LTS</span></span></li>
+<li><img src="images/guests/debian.svg" alt=""><span>Debian<span>13</span></span></li>
+<li><img src="images/guests/fed.svg" alt=""><span>Fedora Cloud<span>44</span></span></li>
+<li><img src="images/guests/centos.png" alt=""><span>CentOS Stream<span>9</span></span></li>
+<li><img src="images/guests/oe.ico" alt=""><span>openEuler<span>24.03 LTS SP3</span></span></li>
+<li><img src="images/guests/rh.ico" alt=""><span>RHEL<sup>*</sup><span>9.8</span></span></li>
+<li><img src="images/guests/sel.svg" alt=""><span>seL4<span>16.0.0</span></span></li>
+<li><img src="images/guests/multi.png" alt=""><span>Multikernel Linux<span>v7.0-mk2</span></span></li>
+</ul>
+<p data-zh="* RHEL 9.8 已在早期版本验证，本轮 LTS 尚未复测。">* RHEL 9.8 was tested on an earlier release. LTS verification is pending.</p>
+</div>
+<div id="guests-arm" hidden>
+<ul>
+<li><img src="images/guests/ubuntu.svg" alt=""><span>Ubuntu Server<span>24.04.5 LTS</span></span></li>
+<li><img src="images/guests/debian.svg" alt=""><span>Debian<span>13</span></span></li>
+<li><img src="images/guests/fed.svg" alt=""><span>Fedora Cloud<span>44</span></span></li>
+<li><img src="images/guests/centos.png" alt=""><span>CentOS Stream<span>9</span></span></li>
+<li><img src="images/guests/oe.ico" alt=""><span>openEuler<span>24.03 LTS SP3</span></span></li>
+<li><img src="images/guests/sel.svg" alt=""><span>seL4<sup>*</sup><span>16.0.0</span></span></li>
+</ul>
+<p data-zh="* Arm64 上的多核 seL4 需要支持 PSCI HVC 调用的启动加载器。">* Multicore seL4 on Arm64 requires a bootloader that supports PSCI calls via HVC.</p>
+</div>
+<div id="guests-riscv" hidden>
+<ul>
+<li><img src="images/guests/ubuntu.svg" alt=""><span>Ubuntu Server<span>24.04.5 LTS</span></span></li>
+<li><img src="images/guests/debian.svg" alt=""><span>Debian<span>13</span></span></li>
+<li><img src="images/guests/oe.ico" alt=""><span>openEuler<span>24.03 LTS SP3</span></span></li>
+<li><img src="images/guests/sel.svg" alt=""><span>seL4<span>16.0.0</span></span></li>
+</ul>
+</div>
+</div>
+<p data-zh="选择架构查看客户机系统。运行同一台虚拟机的所有主机须与客户机架构一致。">Select an architecture to see its guests. All hosts and the guest in a VM must share the same CPU architecture.</p>
+</section>
+<section class="wrap block" id="start">
+<div class="label"><i></i><span data-zh="快速开始">Get started</span></div>
+<h2 data-zh="启动第一台分布式虚拟机">Start your first distributed VM</h2>
 <details>
-<summary data-zh="Arm64 · 磁盘与网络验证">Arm64 · Disk and network tests</summary>
-<p data-zh="两个实例各运行 32 个 vCPU，客户机识别到两个 NUMA 节点。两端均能向对端磁盘写入数据，两张虚拟网卡可双向收发 UDP 数据包。">Each instance ran 32 vCPUs. The guest saw two NUMA nodes. CPUs on each node wrote to the other node’s disk, and the two virtual NICs exchanged UDP packets.</p>
+<summary><b>01</b><span data-zh="获取 LTS 源码">Get the LTS sources</span></summary>
+<p data-zh="三个平台共用同一套内核和 QEMU 源码。">All three platforms share the same kernel and QEMU sources.</p>
+<pre>git clone -b LTS https://github.com/GiantVM/GVM-kernel.git
+git clone -b LTS https://github.com/GiantVM/GVM-qemu.git</pre>
 </details>
 <details>
-<summary data-zh="RISC-V · 中断验证与启动选项">RISC-V · Interrupt tests and launch options</summary>
-<p data-zh="两块 Titan 各运行 8 个 vCPU。TCP 和 RDMA 均通过跨机内存读写和远端磁盘中断测试。单板双实例还验证了 SHM 直接共享内存。">Each Titan ran 8 vCPUs. Cross-host memory access and remote disk interrupts worked over both TCP and RDMA. Two instances on a single board also shared RAM directly via SHM.</p>
-<p><span data-zh="编译 QEMU 时启用">Configure QEMU with</span> <code>--enable-gvm</code><span data-zh="，启动时使用"> and run with</span> <code>-M virt,aia=none</code><span data-zh="。双机传输参数可选">. For two boards, select</span> <code>-gvm-transport tcp</code> <span data-zh="或">or</span> <code>-gvm-transport rdma</code><span data-zh="。">.</span></p>
+<summary><b>02</b><span data-zh="准备主机内核与 QEMU">Prepare the host kernel and QEMU</span></summary>
+<p data-zh="在每台主机上启用硬件虚拟化，按平台配置并安装支持 KVM 的 GVM 内核及模块。启动新内核后加载 kvm-gvm，确认可以访问 /dev/kvm。">Enable hardware virtualization on each host. Configure and install the GVM kernel and modules with KVM enabled for your platform. Boot that kernel, load kvm-gvm and check access to /dev/kvm.</p>
+<pre>sudo modprobe kvm-gvm
+ls -l /dev/kvm</pre>
+<p data-zh="构建启用 GiantVM 的 QEMU。">Build QEMU with GiantVM enabled.</p>
+<pre>cd GVM-qemu
+mkdir -p build &amp;&amp; cd build
+../configure --enable-kvm --enable-gvm
+ninja</pre>
+</details>
+<details>
+<summary><b>03</b><span data-zh="分配 vCPU 并连接两台主机">Split the vCPUs and connect two hosts</span></summary>
+<p data-zh="以下示例使用 TCP。将两台主机的地址按相同顺序填入 iplist，在各自的 QEMU 启动命令中加入对应参数。两端使用相同的客户机内存大小和 vCPU 总数，先启动主机 0。">For TCP, replace the addresses in iplist on both hosts, keeping them in the same order. Add the corresponding options to each QEMU command. Match guest RAM and total vCPUs on both hosts. Start host 0 first.</p>
+<pre># Host 0
+-accel kvm -smp 4 -gvm-transport tcp -local-cpu "cpus=2,start=0,iplist=192.0.2.1 192.0.2.2"
+# Host 1
+-accel kvm -smp 4 -gvm-transport tcp -local-cpu "cpus=2,start=2,iplist=192.0.2.1 192.0.2.2"</pre>
+<p data-zh="客户机启动后，运行 lscpu 检查是否识别到全部 4 个 vCPU。">Run lscpu in the guest to verify that all four vCPUs are online.</p>
 </details>
 </section>
 <section class="wrap block" id="code"><div class="label"><i></i><span data-zh="源代码">Source code</span></div>
-<h2 data-zh="从 LTS 分支开始">Start with the LTS branch</h2>
-<p data-zh="x86-64、Arm64 和 RISC-V 64 位平台共用以下两个仓库的 LTS 分支。">Use the same LTS branches of GVM-kernel and GVM-qemu for x86-64, Arm64 and 64-bit RISC-V.</p>
+<h2 data-zh="浏览 LTS 源码">Explore the LTS source tree</h2>
 <div class="source-map">
 <div class="source-bar">
 <div id="repos" role="group" aria-label="Repositories">
