@@ -6,8 +6,8 @@
 <title>GiantVM — Distributed virtualization</title>
 <meta name="description" content="Run one unmodified Linux guest across multiple physical hosts with distributed QEMU and KVM.">
 <link rel="icon" href="images/logo.png">
-<link rel="stylesheet" href="css/home.css?v=news-dates">
-<script defer src="js/home.js?v=arm-rv"></script>
+<link rel="stylesheet" href="css/home.css?v=qr-dialog">
+<script defer src="js/home.js?v=qr-dialog"></script>
 <script defer src="js/launch.js?v=launch1"></script>
 <script defer src="js/build.js?v=launch2"></script>
 </head>
@@ -304,8 +304,15 @@ git clone -b LTS https://github.com/GiantVM/GVM-qemu.git</pre>
 <section class="wechat" aria-labelledby="wechat-heading">
 <div><h3 id="wechat-heading" data-zh="微信公众号">Follow us on WeChat</h3>
 <p data-zh="用微信扫码关注，点击二维码可查看大图。">Scan with WeChat or select a QR code to enlarge it.</p></div>
-<a href="images/wechat-isc.jpg"><img src="images/wechat-isc.jpg" width="430" height="430" loading="lazy" alt=""><span lang="zh">可扩展计算研究所</span></a>
-<a href="images/wechat-riscv.jpg"><img src="images/wechat-riscv.jpg" width="430" height="430" loading="lazy" alt=""><span lang="zh">RISC-V 芯动态</span></a>
+<button type="button" aria-haspopup="dialog" aria-controls="qr-dialog"><img src="images/wechat-isc.jpg" width="430" height="430" loading="lazy" alt=""><span lang="zh">可扩展计算研究所</span></button>
+<button type="button" aria-haspopup="dialog" aria-controls="qr-dialog"><img src="images/wechat-riscv.jpg" width="430" height="430" loading="lazy" alt=""><span lang="zh">RISC-V 芯动态</span></button>
+<dialog id="qr-dialog" aria-labelledby="qr-name">
+<form method="dialog">
+<strong id="qr-name" lang="zh"></strong>
+<button autofocus><span data-zh="关闭">Close</span><span aria-hidden="true">×</span></button>
+</form>
+<img width="430" height="430" alt="">
+</dialog>
 </section>
 </div></section>
 </main>

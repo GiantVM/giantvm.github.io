@@ -299,13 +299,13 @@ a.file-row:after{content:"↗";position:absolute;right:15px;color:var(--blue)}
 .wechat{display:grid;grid-template-columns:2fr 1fr 1fr;align-items:center;gap:24px;border-top:1px solid var(--line);margin-top:36px;padding-top:40px}
 .wechat h3{font-size:24px;letter-spacing:-.02em}
 .wechat p{margin-top:8px;font-size:15px;color:var(--muted)}
-.wechat a{display:grid;justify-items:center;gap:10px;font-weight:600;font-size:15px}
-.wechat img{width:min(172px,100%);height:auto;border-radius:8px}
+.wechat>button{display:grid;justify-items:center;gap:10px;font-weight:600;font-size:15px}
+.wechat>button img{width:min(172px,100%);height:auto;border-radius:8px}
 @media(max-width:800px){
 .wechat{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px;padding-top:28px;margin-top:20px}
 .wechat>div{grid-column:1/-1}
-.wechat a{font-size:14px}
-.wechat img{width:min(129px,100%)}
+.wechat>button{font-size:14px}
+.wechat>button img{width:min(129px,100%)}
 }
 .brand-pair,.isc-home{display:flex;align-items:center;flex:none}
 .isc-home{margin-left:15px;gap:5px}
@@ -401,3 +401,12 @@ header .bar{width:95%}
 .news strong{grid-column:1/3}
 .news a span:last-child{grid-column:3;grid-row:2}
 }
+
+html:has(#qr-dialog[open]){overflow:hidden}
+#qr-dialog{margin:auto;padding:0;border:0;border-radius:16px;color:var(--ink);width:min(430px,92vw,calc(100dvh - 84px))}
+#qr-dialog::backdrop{background:rgb(9 20 45 / 65%)}
+#qr-dialog form{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 6px 18px;border-bottom:1px solid var(--line)}
+#qr-dialog button{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;color:var(--blue);font-size:14px;font-weight:600;border-radius:8px}
+#qr-dialog button:hover{background:var(--paper)}
+#qr-dialog button span:last-child{font-size:24px;font-weight:400}
+#qr-dialog img{display:block;width:100%;height:auto}

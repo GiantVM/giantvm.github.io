@@ -280,3 +280,15 @@ buttons('#demo-choices').forEach((button, index) => {
         $('.demo-info a').href = button.dataset.src;
     };
 });
+
+const qrDialog = $('#qr-dialog');
+document.querySelectorAll('.wechat > button').forEach(button => {
+    button.onclick = () => {
+        $('#qr-name').textContent = button.querySelector('span').textContent;
+        qrDialog.querySelector('img').src = button.querySelector('img').src;
+        qrDialog.showModal();
+    };
+});
+qrDialog.onclick = event => {
+    if (event.target === qrDialog) qrDialog.close();
+};
