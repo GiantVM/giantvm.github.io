@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Build GiantVM — LTS</title>
 <link rel="icon" href="images/logo.png">
-<link rel="stylesheet" href="css/home.css?v=config-text">
-<script defer src="js/build.js?v=config-text"></script>
+<link rel="stylesheet" href="css/home.css?v=guest-prep">
+<script defer src="js/build.js?v=guest-prep"></script>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -60,7 +60,7 @@ fi</pre>
 <h3 data-zh="构建启用 GiantVM 的 QEMU">Build QEMU with GiantVM enabled</h3>
 <p data-zh="回到第 01 步的父目录。即使只使用 TCP，编译此版 QEMU 也需要 librdmacm 和 libibverbs 开发库。最后两条命令应列出 kvm 加速器和 -gvm-transport 参数。">Return to the parent directory from step 01. This QEMU build needs the librdmacm and libibverbs development libraries even for TCP. The last two commands should list the kvm accelerator and the -gvm-transport option.</p>
 <pre id="build-qemu"></pre>
-<a class="guide-link" href="./#start" data-zh="返回第 03 步，启动虚拟机 →">Continue to step 03 to launch the VM →</a>
+<a class="guide-link" id="guest-link" href="./#guest-x86-ubuntu" data-zh="前往第 03 步，准备客户机 →">Continue to step 03 to prepare the guest →</a>
 </section>
 </main>
 </body>

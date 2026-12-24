@@ -250,3 +250,27 @@ a.file-row:after{content:"↗";position:absolute;right:15px;color:var(--blue)}
 #build-guide h3,.build-choices,.config-set{margin-left:0}
 .build-choices a{font-size:14px;padding:8px 10px}
 }
+
+/* Guest preparation */
+.guest-picker,.guest-heading{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.guest-picker,.guest-prep{margin:0 0 20px 38px}
+.guest-picker label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--muted)}
+.guest-picker select{font:inherit;color:var(--ink);background:white;border:1px solid var(--line);border-radius:8px;padding:9px 28px 9px 12px;cursor:pointer;max-width:100%}
+.guest-picker select:focus-visible{outline:2px solid var(--blue)}
+.guest-prep{padding:18px 22px;border:1px solid var(--line);border-radius:12px}
+.guest-heading{gap:12px;margin-bottom:12px}
+.guest-heading img{object-fit:contain}
+.guest-heading h3{font-size:18px}
+.guest-heading a{margin-left:auto}
+#start .guest-prep :is(p,pre){margin:0 0 12px;max-width:none}
+#start .guest-prep pre{padding:12px 14px}
+#start .guest-prep #guest-note{margin-bottom:0}
+#start #guest-args{margin:12px 0 0}
+#start .guest-prep pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:800px){.guest-picker,.guest-prep{margin-left:0}}
+@media(max-width:600px){
+.guest-picker label{width:100%;grid-template-columns:minmax(0,1fr)}
+.guest-prep{padding:14px}
+.guest-heading h3{flex:1;font-size:16px}
+.guest-heading a{width:100%;margin:0}
+}

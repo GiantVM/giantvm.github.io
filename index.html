@@ -6,9 +6,9 @@
 <title>GiantVM — Distributed virtualization</title>
 <meta name="description" content="Run one unmodified Linux guest across multiple physical hosts with distributed QEMU and KVM.">
 <link rel="icon" href="images/logo.png">
-<link rel="stylesheet" href="css/home.css?v=config-text">
+<link rel="stylesheet" href="css/home.css?v=guest-prep">
 <script defer src="js/home.js?v=quick"></script>
-<script defer src="js/build.js?v=config-text"></script>
+<script defer src="js/build.js?v=guest-prep"></script>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -133,14 +133,41 @@ git clone -b LTS https://github.com/GiantVM/GVM-qemu.git</pre>
 </div>
 <a class="guide-link" id="full-guide" href="build.html#build-x86" data-zh="查看完整编译与安装指南 →">View the full build and installation guide →</a>
 </details>
-<details>
-<summary><b>03</b><span data-zh="分配 vCPU 并连接两台主机">Split the vCPUs and connect two hosts</span></summary>
+<details id="guest-guide">
+<summary><b>03</b><span data-zh="准备客户机">Prepare the guest</span></summary>
+<div class="guest-picker">
+<label><span data-zh="处理器架构">Architecture</span>
+<select id="guest-arch"><option value="x86">x86-64</option><option value="arm64">Arm64</option><option value="riscv">RISC-V 64</option></select></label>
+<label><span data-zh="客户机系统">Guest OS</span>
+<select id="guest-os">
+<option value="ubuntu">Ubuntu Server</option>
+<option value="debian">Debian</option>
+<option value="fedora">Fedora Cloud</option>
+<option value="centos">CentOS Stream</option>
+<option value="openeuler">openEuler</option>
+<option value="rhel">RHEL</option>
+<option value="sel4">seL4</option>
+<option value="multikernel" data-zh="Multikernel Linux（仅限 x86）">Multikernel Linux (x86 only)</option>
+</select></label>
+</div>
+<div class="guest-prep" aria-live="polite">
+<div class="guest-heading"><img alt="" width="34" height="34"><h3></h3><a class="guide-link" target="_blank" rel="noopener"></a></div>
+<p id="guest-image"></p>
+<pre id="guest-files"></pre>
+<p id="guest-note"></p>
+<div id="guest-direct" hidden>
+<pre id="guest-args"></pre>
+</div>
+</div>
+</details>
+<details id="launch-guide">
+<summary><b>04</b><span data-zh="分配 vCPU 并连接两台主机">Split the vCPUs and connect two hosts</span></summary>
 <p data-zh="以下示例使用 TCP。将两台主机的地址按相同顺序填入 iplist，在各自的 QEMU 启动命令中加入对应参数。两端使用相同的客户机内存大小和 vCPU 总数，先启动主机 0。">For TCP, replace the addresses in iplist on both hosts, keeping them in the same order. Add the corresponding options to each QEMU command. Match guest RAM and total vCPUs on both hosts. Start host 0 first.</p>
 <pre># Host 0
 -accel kvm -smp 4 -gvm-transport tcp -local-cpu "cpus=2,start=0,iplist=192.0.2.1 192.0.2.2"
 # Host 1
 -accel kvm -smp 4 -gvm-transport tcp -local-cpu "cpus=2,start=2,iplist=192.0.2.1 192.0.2.2"</pre>
-<p data-zh="客户机启动后，运行 lscpu 检查是否识别到全部 4 个 vCPU。">Run lscpu in the guest to verify that all four vCPUs are online.</p>
+<p id="guest-verify"></p>
 </details>
 </section>
 <section class="wrap block" id="code"><div class="label"><i></i><span data-zh="源代码">Source code</span></div>
