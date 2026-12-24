@@ -55,7 +55,7 @@ footer a:hover{color:#aac6ff}
 :lang(zh) h1{font-size:clamp(50px,6.1vw,80px);line-height:1.19;letter-spacing:-.05em}
 :lang(zh) h2{letter-spacing:-.03em}
 @media(max-width:960px){
-nav{gap:17px}.wrap{width:92%}.hero{min-height:0}.actions{gap:15px}.primary{padding:13px 16px}
+nav{gap:14px}.wrap{width:92%}.hero{min-height:0}.actions{gap:15px}.primary{padding:13px 16px}
 }
 @media(max-width:800px){
 .wrap{width:89%}.bar{height:65px}.brand{font-size:21px}.tools{gap:14px}.github{padding-left:14px;font-size:0;gap:0}
@@ -128,10 +128,22 @@ footer .puzzle{width:46px}
 .institute span:last-child{white-space:nowrap}
 footer .institute{max-width:60%;text-align:center}
 @media(max-width:800px){footer .institute{max-width:100%;text-align:left}}
-.titan{margin-top:14px}
-.titan summary{cursor:pointer;color:var(--blue);font-weight:600}
-.titan p{max-width:78ch;margin-top:10px;font-size:16px;color:var(--muted)}
-.titan code{font-size:14px;letter-spacing:0;text-transform:none;white-space:nowrap}
+#platforms table{margin:30px 0 24px;width:100%;border-collapse:collapse;text-align:left}
+#platforms th,#platforms td{padding:16px 20px 16px 0;border-bottom:1px solid var(--line)}
+#platforms thead{color:var(--muted);font-size:14px}
+#platforms tbody th{white-space:nowrap;color:var(--blue)}
+#platforms td:nth-child(3){white-space:nowrap}
+@media(max-width:960px){
+#platforms table,#platforms tbody,#platforms tr{display:block}
+#platforms thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#platforms tbody tr{padding:14px 0;border-bottom:1px solid var(--line)}
+#platforms tbody th,#platforms td{display:block;border:0;padding:2px 0}
+#platforms td:last-child{font-size:14px;color:var(--muted)}
+}
+#platforms details{margin-top:14px}
+#platforms details summary{cursor:pointer;color:var(--blue);font-weight:600}
+#platforms details p{max-width:78ch;margin-top:10px;font-size:16px;color:var(--muted)}
+#platforms details code{font-size:14px;letter-spacing:0;text-transform:none;white-space:nowrap}
 .source-map{margin-top:32px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .source-bar,#repos{display:flex;align-items:center}
 .source-bar{justify-content:space-between;background:var(--paper);border-bottom:1px solid var(--line);padding:14px 22px;gap:12px;flex-wrap:wrap}
