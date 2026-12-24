@@ -29,11 +29,6 @@ function draw(count) {
 }
 
 buttons('#counts').forEach(button => button.onclick = () => draw(Number(button.textContent)));
-buttons('#topics').forEach((button, i) => button.onclick = () => {
-    select('#topics', i);
-    [...$('#descriptions').children].forEach((el, j) => el.hidden = j !== i);
-});
-
 function language(lang) {
     document.documentElement.lang = lang;
     labels.forEach(el => el.textContent = el.dataset[lang]);
@@ -119,6 +114,7 @@ function devices() {
 
 function showDemo(index) {
     topic = index;
+    select('#topics', index);
     const dot = '<circle r="11" fill="#245bff" opacity=".15"/><circle r="5" class="accent"/>';
     const rail = '<path class="rail" d="M125 88H315"/>';
     if (index === 0) {

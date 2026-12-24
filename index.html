@@ -63,19 +63,17 @@
 <section class="tint" id="architecture"><div class="wrap block">
 <div class="label"><i></i><span data-zh="系统架构">Architecture</span></div>
 <h2 data-zh="一台虚拟机如何跨主机运行？">How does one VM span hosts?</h2>
-<div class="detail"><div><div id="topics">
-<button aria-pressed="true"><b>01</b><span data-zh="处理器与中断">CPUs & interrupts</span></button>
-<button><b>02</b><span data-zh="分布式共享内存">Shared memory</span></button>
-<button><b>03</b><span data-zh="设备聚合">Device aggregation</span></button></div>
+<div class="detail">
+<div id="topics">
+<button aria-pressed="true"><b>01</b><span><strong data-zh="处理器与中断">CPUs & interrupts</strong><span data-zh="KVM 将中断送到目标 vCPU 所在的主机。">KVM routes interrupts to the host running the target vCPU.</span></span></button>
+<button aria-pressed="false"><b>02</b><span><strong data-zh="分布式共享内存">Shared memory</strong><span data-zh="跨主机按需传输内存页，单机内直接共享内存。">Hosts exchange pages on demand. On one machine, instances share RAM directly.</span></span></button>
+<button aria-pressed="false"><b>03</b><span><strong data-zh="设备聚合">Device aggregation</strong><span data-zh="虚拟机用标准驱动访问各台主机的磁盘和网卡。">The guest uses standard drivers for disks and network cards across hosts.</span></span></button>
+</div>
 <div class="scene">
 <svg id="demo" viewBox="0 0 440 180" role="img" aria-labelledby="scene-title"></svg>
 <div class="controls"><span id="scene-title"></span><button id="motion"></button><button id="replay" data-zh="重播">Replay</button></div>
 </div></div>
-<div id="descriptions" aria-live="polite">
-<article><h3 data-zh="每台主机运行一组虚拟 CPU">Each host runs a group of vCPUs</h3><p data-zh="每台主机运行自己的 QEMU 和 KVM 实例。Linux 看到统一的 CPU 拓扑。KVM 根据目标 vCPU 所在的位置，在本地投递中断或转交给另一台主机。">Each host runs its own QEMU and KVM instance. Linux sees a single CPU topology. KVM routes interrupts to the host running the destination vCPU.</p><code>x86 APIC &nbsp; / &nbsp; Arm GIC</code></article>
-<article hidden><h3 data-zh="所有 vCPU 访问同一个物理地址空间">One guest physical address space</h3><p data-zh="跨主机运行时，KVM 通过 TCP 或 RDMA 协调内存页的访问权限和数据传输。在同一台机器上，两个实例可以直接映射同一块物理内存。">Across hosts, KVM coordinates access to memory pages and transfers their contents over TCP or RDMA. Two instances on one machine can map the same physical memory directly.</p><code>TCP &nbsp; / &nbsp; RDMA &nbsp; / &nbsp; SHM</code></article>
-<article hidden><h3 data-zh="从一个系统使用多台主机的设备">Devices from different hosts appear together</h3><p data-zh="设备由所在主机的 QEMU 模拟。其他实例通过 PCI 配置和 I/O 转发访问设备，Linux 可以使用原有驱动识别来自不同主机的磁盘与网卡。">Each device is emulated by the QEMU instance on its host. PCI configuration and I/O forwarding let Linux discover disks and network interfaces from different hosts using standard drivers.</p><code>virtio-blk &nbsp; / &nbsp; virtio-net &nbsp; / &nbsp; PCIe</code></article>
-</div></div></div></section>
+</div></section>
 <section class="wrap block" id="code"><div class="label"><i></i><span data-zh="源代码">Source code</span></div>
 <h2 data-zh="从 LTS 分支开始">Start with the LTS branch</h2>
 <p data-zh="x86 和 Arm 使用以下两个仓库的 LTS 分支。GiantVM 也支持 RISC-V，目前需要定制内核。">For x86 and Arm, use the LTS branches of both repositories below. GiantVM also supports RISC-V with a custom kernel.</p>
