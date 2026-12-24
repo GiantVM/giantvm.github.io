@@ -147,8 +147,9 @@ function showGuest() {
     const key = host + '-' + os + (custom ? '-custom' : '');
     const model = {custom, host, os, arch, x86, rv, tr, filename, direct, kernel, boot, tty, root, key};
     if (detailed) {
-        $('#guest-back').hash = 'guest-' + key;
-        $('#to-launch').hash = 'launch-' + key;
+        $('#guest-back').href = './#guest-' + key;
+        $('#to-launch').href = './#launch-' + key;
+        $('#guest-back').hidden = $('#to-launch').hidden = false;
         renderPreparation(model);
         return;
     }
@@ -272,5 +273,5 @@ if (guest) {
 }
 showBuild('x86');
 window.addEventListener('hashchange', routeBuild);
-window.addEventListener('load', routeBuild);
+routeBuild();
 })();
