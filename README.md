@@ -1,54 +1,25 @@
+# GiantVM
 
-## GiantVM
+GiantVM combines CPU, memory and I/O resources from multiple hosts into one virtual machine. Each host runs a QEMU process backed by KVM. The guest sees one set of CPUs, one physical address space and one set of devices.
 
-![https://github.com/GiantVM/homepage/blob/master/images/arch.png](https://github.com/GiantVM/homepage/blob/master/images/arch.png)
+[Supported guests](https://giantvm.github.io/#platforms) · [Quick start](https://giantvm.github.io/#start) · [Source map](https://giantvm.github.io/#code) · [People](https://giantvm.github.io/#people)
 
-GiantVM is a distributed hypervisor that aggregates resources from multiple physical machines, providing the guest OS with a uniform hardware abstraction. A QEMU-KVM instance runs on each node of a cluster.
+## LTS source code
 
-This work is supported by the NSFC Key Program (No.61732010), and National Key Research & Development Program of China 2016YFB1000502.
+x86-64, Arm64 and RISC-V 64 share the same two LTS branches. Use both repositories together.
 
-### About distributed QEMU
-In QEMU-KVM virtualization, QEMU simluates guest or device I/O requests and interrupts by interception. GiantVM is equipped IPI forwarding, interrupt forwarding and I/O forwarding techniques, which overcome the difficulties of sharing CPU and I/O devices across machines.
+| Repository | Shared code | Architecture-specific code |
+| --- | --- | --- |
+| [GVM-kernel](https://github.com/GiantVM/GVM-kernel/tree/LTS) | [virt/kvm/gvm/](https://github.com/GiantVM/GVM-kernel/tree/LTS/virt/kvm/gvm) handles distributed shared memory (DSM), interrupt transport and device notifications. | `arch/{x86,arm64,riscv}/kvm/gvm/` connects these services to each architecture’s KVM implementation. |
+| [GVM-qemu](https://github.com/GiantVM/GVM-qemu/tree/LTS) | [gvm/](https://github.com/GiantVM/GVM-qemu/tree/LTS/gvm) manages CPU placement, device aggregation, clock synchronization and VM lifecycle. | `target/{i386,arm,riscv}/gvm/` implements platform-specific timers and x86 compatibility code. |
 
-### About distributed KVM
-KVM manages memory virtualization. At the heart of GiantVM is a distributed shared memory (DSM) based on [Ivy](https://dl.acm.org/citation.cfm?id=10610), which enables the sharing of memory across multiple machines. GiantVM implements various techniques to overcome the challenges of integrating the DSM into virtualization environments.
+Across hosts, GiantVM uses TCP or RDMA to keep guest memory coherent. Two instances on one machine can instead share the same guest RAM directly.
 
-### Code
+For the original implementation, see [kernel v4](https://github.com/GiantVM/GVM-kernel/tree/v4), [QEMU v2.8](https://github.com/GiantVM/GVM-qemu/tree/v2.8) and the [archived website](https://giantvm.github.io/archive.html).
 
-#### QEMU
-BASE QEMU branch stable-2.8
+## Project resources
 
-[https://github.com/GiantVM/QEMU.git](https://github.com/GiantVM/QEMU.git) (To be uploaded)
-
-
-#### KVM
-BASE Linux Kernel branch 4.8.10
-
-[https://github.com/GiantVM/Linux-DSM.git](https://github.com/GiantVM/Linux-DSM.git) (To be uploaded)
-
-#### sv6
-BASE [https://github.com/aclements/sv6](https://github.com/aclements/sv6)
-
-[https://github.com/GiantVM/sv6.git](https://github.com/GiantVM/sv6.git) (To be uploaded)
-
-
-### Command line
-
-For example, run sv6 OS in GiantVM on two machines:
-
-1. On machine 1 (ip 10.0.0.2), run:
-
-    ```
-    sudo qemu-system-x86_64 -smp 2 -m 20480 -machine q35,kernel-irqchip=off -serial mon:stdio -nographic -net user -net nic,model=e1000 -device ahci,id=ahci0 -drive if=none,file=o.qemu/fs.img,format=raw,id=drive-sata0-0-0 -device ide-drive,bus=ahci0.0,drive=drive-sata0-0-0,id=sata0-0-0 -kernel o.qemu/kernel.elf --enable-kvm -local-cpu 16,start=0,iplist="10.0.0.1 10.0.0.2"
-    ```
-
-2. On machine 0 (ip 10.0.0.1), run:
-
-    ```
-    sudo qemu-system-x86_64 -smp 2 -m 20480 -machine q35,kernel-irqchip=off -serial mon:stdio -nographic -net user -net nic,model=e1000 -device ahci,id=ahci0 -drive if=none,file=o.qemu/fs.img,format=raw,id=drive-sata0-0-0 -device ide-drive,bus=ahci0.0,drive=drive-sata0-0-0,id=sata0-0-0 -kernel o.qemu/kernel.elf --enable-kvm -local-cpu 16,start=16,iplist="10.0.0.1 10.0.0.2"
-    ```
-
-3. Wait for guest OS booting
+This work is supported by the NSFC Key Program (No. 61732010) and the National Key Research & Development Program of China (2016YFB1000502).
 
 ### Publication
 
@@ -63,7 +34,7 @@ VEE '20: Proceedings of the 16th ACM SIGPLAN/SIGOPS International Conference on 
 ### Book
 
 [《深入浅出系统虚拟化：原理与实现》](https://github.com/GiantVM/Book)
-                        
+
 
 ### Demo
 
@@ -72,24 +43,6 @@ VEE '20: Proceedings of the 16th ACM SIGPLAN/SIGOPS International Conference on 
 ### Slides
 [Distributed QEMU](slides/giantvm-turing.pdf) - KVM forum 2018
 
-### About Us
-#### [Trusted Cloud Group](http://tcloud.sjtu.edu.cn/), Shanghai Jiao Tong University
-Zhengwei Qi \<[qizhwei@sjtu.edu.cn](mailto:qizhwei@sjtu.edu.cn)\>
+### About us
 
-Zhuocheng Ding \<[tcbbd@sjtu.edu.cn](mailto:tcbbd@sjtu.edu.cn)\>
-
-Yubin Chen \<[binsschen@sjtu.edu.cn](mailto:binsschen@sjtu.edu.cn)\>
-
-Jin Zhang \<[jzhang3002@sjtu.edu.cn](mailto:jzhang3002@sjtu.edu.cn)\>
-
-Yun Wang \<[yunwang94@sjtu.edu.cn](mailto:yunwang94@sjtu.edu.cn)\>
-
-Jiacheng Ma \<[jcma@umich.edu](mailto:jcma@umich.edu)\>
-
-Boshi Yu \<[201608ybs@sjtu.edu.cn](mailto:201608ybs@sjtu.edu.cn)>
-
-Xingguo Jia \<[jiaxg1998@sjtu.edu.cn](mailto:jiaxg1998@sjtu.edu.cn)>
-
-Weiye Chen \<[](mailto:)>
-
-Yuxin Xiang \<[xiangyuxin@sjtu.edu.cn](mailto:xiangyuxin@sjtu.edu.cn)\>
+[Institute of Scalable Computing, TCLOUD Group](https://giantvm.github.io/#people), Shanghai Jiao Tong University

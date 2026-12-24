@@ -133,7 +133,7 @@ footer .institute{max-width:60%;text-align:center}
 .processors{display:grid;grid-template-columns:repeat(3,1fr);max-width:960px;margin:12px auto 24px}
 .processors button{display:flex;align-items:center;justify-content:center;min-width:0;height:clamp(72px,10vw,110px);border-bottom:2px solid var(--line)}
 .processors button:hover,.processors button[aria-pressed=true]{border-color:var(--blue)}
-.guest-list{margin-bottom:16px}.guest-list sup{color:var(--blue)}.guest-list h3{font-size:18px}
+.guest-list{margin-bottom:16px}.guest-list h3{font-size:18px}
 .guest-list ul{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;max-width:960px;list-style:none;padding:0;margin:20px auto}
 .guest-list li{flex:0 0 calc(25% - 9px);display:flex;gap:14px;align-items:center;text-align:left;background:var(--paper);padding:16px;border-radius:10px;font-size:16px;font-weight:600;line-height:1.35}
 .guest-list li span span{display:block;margin-top:3px;color:var(--muted);font-size:14px;font-weight:400}

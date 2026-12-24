@@ -169,12 +169,13 @@ const sources = [
                 ['dsm.c', 'Coordinate guest memory access', '协调虚拟机内存访问'],
                 ['ivy.c', 'Maintain page coherence', '维护页面一致性'],
                 ['memslot.c', 'Manage guest memory regions', '管理虚拟机内存区域'],
-                ['dma.c', 'Handle DMA across hosts', '跨主机 DMA']
+                ['dma.c', 'Pin guest pages and copy DMA buffers one page at a time', '固定客户机内存页，逐页拷贝 DMA 缓冲区']
             ]],
             ['transport/', 'Interrupt routing and data transfer', '中断路由与数据传输', [
                 ['irq.c', 'Queue and deliver interrupts between instances', '实例间中断排队与投递'],
                 ['channel.c', 'Manage communication channels', '通信通道管理'],
                 ['channel-rdma.c', 'Transfer control messages over RDMA', '通过 RDMA 传输控制消息'],
+                ['dsm-network.c', 'Connect DSM to TCP and RDMA', '为 DSM 提供统一的 TCP 和 RDMA 接口'],
                 ['ktcp.c', 'TCP transport for DSM', 'DSM 的 TCP 传输'],
                 ['krdma.c', 'RDMA transport for DSM', 'DSM 的 RDMA 传输']
             ]],
@@ -226,6 +227,7 @@ const sources = [
                 ['lifecycle.c', 'Coordinate reset and shutdown', '协调重置和关机']
             ]]
         ]],
+        ['system/runstate.c', 'Forward host shutdown signals from the main loop', '在主循环中转发主机发来的关机信号'],
         ['target/i386/gvm/', 'x86 · Clock and compatibility', 'x86 · 时钟与兼容路径', [
             ['gvm-tsc.c', 'Calibrate the virtual TSC', '校准虚拟 TSC'],
             ['legacy.c', 'Support older KVM interrupt and clock paths', '兼容旧版 KVM 的中断与时钟路径']
