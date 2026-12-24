@@ -194,7 +194,8 @@ const sources = [
             ['hooks.c', 'Connect Arm KVM to GiantVM', 'Arm KVM 接入点']
         ]],
         ['arch/riscv/kvm/', 'RISC-V · Guest execution', 'RISC-V · 客户机执行', [
-            ['vcpu_exit.c', 'Restore DSM mappings on G-stage faults during emulation', '模拟指令时处理二阶段缺页，恢复 DSM 映射'],
+            ['vcpu_exit.c', 'Dispatch guest exits and redirect guest exceptions', '分派虚拟机退出事件，转发客户机异常'],
+            ['guest-access.c', 'Read guest memory, fetch instructions and handle G-stage faults', '读取客户机内存、取指并处理二阶段缺页'],
             ['vcpu_insn.c', 'Decode trapped instructions such as WFI', '解码 WFI 等陷入 KVM 的指令'],
             ['vcpu_sbi.c', 'Handle guest SBI calls', '处理客户机 SBI 调用'],
             ['gvm/', 'Hart startup and interrupts', '硬件线程启动与中断', [
