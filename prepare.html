@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prepare the guest — LTS</title>
+<link rel="icon" href="images/logo.png">
+<link rel="stylesheet" href="css/home.css?v=launch1">
+<script defer src="js/prepare.js?v=launch1"></script>
+<script defer src="js/build.js?v=launch1"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="./"><span class="puzzle" aria-hidden="true"><span></span><span></span><span></span><span></span></span>GiantVM</a>
+<div class="tools"><button id="lang">中文</button><a class="guide-link" id="guest-back" href="./#guest-x86-ubuntu" data-zh="返回快速开始">Back to Get started</a></div>
+</div></header>
+<main id="start" class="wrap guide-page">
+<div class="label"><i></i>GiantVM LTS</div>
+<h1 data-zh="客户机准备指南">Guest preparation guide</h1>
+<section id="guest-guide">
+<div class="guest-picker">
+<label><span data-zh="处理器架构">Architecture</span>
+<select id="guest-arch"><option value="x86">x86-64</option><option value="arm64">Arm64</option><option value="riscv">RISC-V 64</option></select></label>
+<label><span data-zh="客户机系统">Guest OS</span>
+<select id="guest-os">
+<option value="ubuntu">Ubuntu Server</option>
+<option value="debian">Debian</option>
+<option value="fedora">Fedora Cloud</option>
+<option value="centos">CentOS Stream</option>
+<option value="openeuler">openEuler</option>
+<option value="rhel">RHEL</option>
+<option value="sel4">seL4</option>
+<option value="multikernel" data-zh="Multikernel Linux（仅限 x86）">Multikernel Linux (x86 only)</option>
+</select></label>
+<label><span data-zh="客户机内核">Guest kernel</span><select id="guest-mode"><option value="default" data-zh="系统自带">Distribution</option><option value="custom" data-zh="自定义 Linux">Custom Linux</option></select></label>
+</div>
+<div class="guest-prep"><div class="guest-heading"><img alt="" width="34" height="34"><h3></h3><a class="guide-link" target="_blank" rel="noopener"></a></div>
+<div id="guest-details" aria-live="polite"></div>
+</div>
+<a class="guide-link" id="to-launch" href="./#launch-x86-ubuntu" data-zh="04　生成启动脚本 →">04　Generate launch scripts →</a>
+</section>
+</main>
+</body>
+</html>

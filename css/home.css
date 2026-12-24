@@ -274,3 +274,18 @@ a.file-row:after{content:"↗";position:absolute;right:15px;color:var(--blue)}
 .guest-heading h3{flex:1;font-size:16px}
 .guest-heading a{width:100%;margin:0}
 }
+.prep-links{display:flex;flex-wrap:wrap;gap:10px 24px;margin:0 0 24px 38px}
+.guide-page #guest-guide{margin-top:32px}
+.guide-page #guest-guide :is(.guest-picker,.guest-prep),#addresses{margin-left:0}
+#guest-details h4{font-size:19px;margin:26px 0 10px}
+#guest-details a{color:var(--blue)}
+#addresses label{flex:1 1 145px;min-width:0}
+#addresses input{font:15px monospace;padding:10px;border:1px solid var(--line);border-radius:8px;width:100%}
+#addresses [hidden],.guest-picker [hidden],.script-tools [hidden]{display:none}
+#ip-error{color:#ae3030}
+.script-tools,#host-tabs{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.script-tools{margin:20px 0 10px}
+#host-tabs{margin-right:auto;gap:6px}
+#host-tabs button{padding:5px 10px;border-radius:7px;font-weight:600;font-size:14px}
+#host-tabs button[aria-pressed=true]{color:white;background:var(--blue)}
+@media(max-width:800px){.prep-links{margin-left:0}}

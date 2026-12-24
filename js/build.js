@@ -1,6 +1,7 @@
 (() => {
 const $ = selector => document.querySelector(selector);
-if ($('#quick-link')) {
+const detailed = !!$('#guest-details');
+if ($('#quick-link') || detailed) {
     const labels = document.querySelectorAll('[data-zh]');
     labels.forEach(el => el.dataset.en = el.textContent);
     function translate(lang) {
@@ -44,6 +45,7 @@ function showBuild(host) {
     if (guest) {
         $('#guest-arch').value = host;
         showGuest();
+        if (detailed) return;
     } else {
         $('#guest-link').hash = 'guest-' + host + '-ubuntu';
     }
@@ -131,10 +133,32 @@ function showGuest() {
     const source = $('.guest-heading a');
     source.href = url;
     source.textContent = filename ? tr('Get image ↗', '获取镜像 ↗') : tr('Build guide ↗', '构建指南 ↗');
+    const mode = $('#guest-mode');
+    mode.parentNode.hidden = !filename;
+    if (!filename) mode.value = 'default';
+    const custom = mode.value === 'custom';
+    const direct = !!filename && (custom || !x86 || ['openeuler','centos'].includes(os));
+    const part = {ubuntu:1,debian:1,fedora:x86?3:2,openeuler:2,centos:x86?4:3,rhel:x86?4:rv?2:3}[os];
+    const root = x86 && os === 'openeuler' ? 'LABEL=rootfs' : '/dev/vda' + part;
+    const tty = host === 'arm64' ? 'ttyAMA0' : 'ttyS0';
+    const args = 'root=' + root + (os === 'fedora' ? ' rootflags=subvol=root' : '') + (custom ? ' rootwait' : '') + ' ro console=' + tty;
+    const kernel = x86 ? 'bzImage' : 'Image';
+    const boot = direct ? '-kernel ' + kernel + (custom ? '' : ' -initrd initrd') + ' -append "' + args + '"' : '';
+    const key = host + '-' + os + (custom ? '-custom' : '');
+    const model = {custom, host, os, arch, x86, rv, tr, filename, direct, kernel, boot, tty, root, key};
+    if (detailed) {
+        $('#guest-back').hash = 'guest-' + key;
+        $('#to-launch').hash = 'launch-' + key;
+        renderPreparation(model);
+        return;
+    }
+    $('#guest-full-link').hash = $('#prepare-link').hash = 'guest-' + key;
+    $('#guest-case').hash = 'guest-' + host + '-ubuntu-custom';
+    updateLaunch(model);
     let intro, files, note;
     $('#guest-direct').hidden = true;
-    let verify = tr('Run lscpu in the guest and check that all four vCPUs are online.',
-        '在客户机中运行 lscpu，确认 4 个 vCPU 均在线。');
+    let verify = tr('Run lscpu in the guest and check that all configured vCPUs are online.',
+        '在客户机中运行 lscpu，确认所有配置的 vCPU 均在线。');
     if (filename) {
         const compressed = filename.endsWith('.xz');
         const local = compressed ? 'guest.img.xz' : 'guest.img';
@@ -142,21 +166,20 @@ function showGuest() {
             '在主机 0 下载对应镜像并校验，将副本命名为 ' + local + '。');
         if (os === 'rhel') intro += tr(' Red Hat may require sign-in.', ' 下载可能需要登录 Red Hat 账号。');
         files = '# ' + filename + '\n' + (compressed ? 'xz -dk guest.img.xz\n' : '') + 'qemu-img info guest.img';
-        note = tr('Attach the disk only on host 0 using the reported format. ',
-            '仅在主机 0 挂载系统盘，使用上面查到的实际格式。');
-        if (!x86) {
-            const part = {ubuntu:1,debian:1,fedora:2,openeuler:2,centos:3,rhel:rv?2:3}[os];
-            const args = 'root=/dev/vda' + part + (os === 'fedora' ? ' rootflags=subvol=root' : '') +
-                ' console=' + (rv ? 'ttyS0' : 'ttyAMA0');
+        note = tr('For step 04, convert the image to guest.qcow2 on host 0 only. ',
+            '按准备指南在主机 0 将镜像转换为 guest.qcow2。');
+        if (direct) {
             $('#guest-direct').hidden = false;
-            $('#guest-args').textContent = '-kernel Image -initrd initrd -append "' + args + '"';
+            $('#guest-args').textContent = boot;
             note += tr('For direct boot, copy the same kernel and initramfs from the image to both hosts. Verify the root partition before adding these QEMU options on both hosts. ',
                 '直接引导时，将镜像中的内核和 initramfs 复制到两台主机，核对根分区后，在两端 QEMU 命令中加入以下参数。');
         }
+        if (custom) note = tr('Keep the guest disk on host 0. Put your own ' + kernel + ' on every host. Build storage and root filesystem drivers into the kernel, or add a matching initramfs. Check root= against the disk.',
+            '保留主机 0 上的客户机系统盘。将自定义 ' + kernel + ' 放到每台主机，内建存储和根文件系统驱动，或提供匹配的 initramfs。按磁盘实际分区核对 root=。');
         if (os === 'rhel' && rv) note += tr('The tested raw image was expanded to 13 GiB before boot. ',
             '实测时先将解压后的 raw 副本扩至 13 GiB。');
         if (os === 'rhel' && x86) note += tr('Use a serial console with -vga none. ', '使用串口和 -vga none。');
-        if (['ubuntu','debian','fedora','centos'].includes(os)) note += tr('Provide a login user and SSH key with cloud-init.', '使用 cloud-init 配置登录用户和 SSH 公钥。');
+        if (['ubuntu','debian','fedora','centos'].includes(os)) note += tr('The guide includes a cloud-init serial check.', '详见指南中的 cloud-init 串口检查。');
     } else if (os === 'sel4') {
         intro = tr('Build seL4test for ' + arch + ' with four cores. Put identical boot files on both hosts. No cloud disk is needed.',
             '为 ' + arch + ' 构建四核 seL4test，将相同的引导文件放到两台主机，无需云镜像。');
@@ -172,7 +195,7 @@ function showGuest() {
             '准备 x86-64 的 Multikernel Linux bzImage 和包含 /init 的 BusyBox initramfs，将两个文件复制到每台主机。');
         files = '-m 2048 -kernel bzImage -initrd initramfs.cpio.gz -append "console=ttyS0"';
         note = tr('The boot check covers the first kernel and BusyBox only.', '启动验证范围为首个内核和 BusyBox。');
-        verify = tr('In BusyBox, check /sys/devices/system/cpu/online for 0-3.', '在 BusyBox 中查看 /sys/devices/system/cpu/online，预期为 0-3。');
+        verify = tr('In BusyBox, check /sys/devices/system/cpu/online for the configured CPU range.', '在 BusyBox 中查看 /sys/devices/system/cpu/online，核对 CPU 编号范围。');
     }
     $('#guest-image').textContent = intro;
     $('#guest-files').textContent = files;
@@ -181,12 +204,16 @@ function showGuest() {
 }
 
 function routeBuild() {
-    const match = /^#guest-(x86|arm64|riscv)-([a-z0-9]+)$/.exec(location.hash);
+    const launch = location.hash.startsWith('#launch-');
+    const match = /^#(?:guest|launch)-(x86|arm64|riscv)-([a-z0-9]+)(-custom)?$/.exec(location.hash);
     if (guest && match && [...$('#guest-os').options].some(o => o.value === match[2])) {
         $('#guest-os').value = match[2];
+        $('#guest-mode').value = match[3] ? 'custom' : 'default';
         showBuild(match[1]);
-        guest.open = true;
-        guest.scrollIntoView({block: 'start'});
+        if (detailed) return;
+        const section = launch ? $('#launch-guide') : guest;
+        section.open = true;
+        section.scrollIntoView({block: 'start'});
         return;
     }
     const host = location.hash.slice('#build-'.length);
@@ -197,34 +224,49 @@ function routeBuild() {
         $('#build-guide').scrollIntoView({block: 'start'});
     }
 }
-const params = new URLSearchParams(location.search);
-if (params.get('vendor') === 'AMD') $('input[value="AMD"]').checked = true;
-$('#config-rdma').checked = params.get('rdma') !== '0';
-$('.config-tools').addEventListener('change', () => {
-    showBuild($('.build-choices [aria-current]').hash.slice('#build-'.length));
-});
-let resetCopy;
-$('#copy-config').onclick = async () => {
-    const text = $('#config-text');
-    const label = $('#copy-config span');
-    const zh = document.documentElement.lang === 'zh';
-    try {
-        await navigator.clipboard.writeText(text.textContent + '\n');
-        label.textContent = zh ? '已复制' : 'Copied';
-    } catch {
-        window.getSelection().selectAllChildren(text);
-        label.textContent = zh ? '请手动复制' : 'Copy selection';
-    }
-    clearTimeout(resetCopy);
-    resetCopy = setTimeout(() => {
-        label.textContent = label.dataset[document.documentElement.lang];
-    }, 1800);
-};
+if (!detailed) {
+    const params = new URLSearchParams(location.search);
+    if (params.get('vendor') === 'AMD') $('input[value="AMD"]').checked = true;
+    $('#config-rdma').checked = params.get('rdma') !== '0';
+    $('.config-tools').addEventListener('change', () => {
+        showBuild($('.build-choices [aria-current]').hash.slice('#build-'.length));
+    });
+    let resetCopy;
+    $('#copy-config').onclick = async () => {
+        const text = $('#config-text');
+        const label = $('#copy-config span');
+        const zh = document.documentElement.lang === 'zh';
+        try {
+            await navigator.clipboard.writeText(text.textContent + '\n');
+            label.textContent = zh ? '已复制' : 'Copied';
+        } catch {
+            window.getSelection().selectAllChildren(text);
+            label.textContent = zh ? '请手动复制' : 'Copy selection';
+        }
+        clearTimeout(resetCopy);
+        resetCopy = setTimeout(() => {
+            label.textContent = label.dataset[document.documentElement.lang];
+        }, 1800);
+    };
+}
 if (guest) {
-    $('.guest-picker').addEventListener('change', () => {
+    const picker = $('#guest-guide .guest-picker');
+    if (!detailed) {
+        for (const field of ['arch', 'os', 'mode']) {
+            const source = $('#guest-' + field);
+            const target = $('#launch-' + field);
+            if (field !== 'mode') target.replaceChildren(...Array.from(source.options, opt => opt.cloneNode(true)));
+            target.onchange = () => {
+                source.value = target.value;
+                showBuild($('#guest-arch').value);
+                history.replaceState(null, '', $('#guest-full-link').hash.replace('#guest-', '#launch-'));
+            };
+        }
+    }
+    picker.addEventListener('change', () => {
         const host = $('#guest-arch').value;
         showBuild(host);
-        history.replaceState(null, '', '#guest-' + host + '-' + $('#guest-os').value);
+        history.replaceState(null, '', ($('#guest-full-link') || $('#guest-back')).hash);
     });
     $('#lang').addEventListener('click', showGuest);
 }

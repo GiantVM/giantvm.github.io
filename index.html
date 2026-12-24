@@ -6,9 +6,10 @@
 <title>GiantVM — Distributed virtualization</title>
 <meta name="description" content="Run one unmodified Linux guest across multiple physical hosts with distributed QEMU and KVM.">
 <link rel="icon" href="images/logo.png">
-<link rel="stylesheet" href="css/home.css?v=guest-prep">
+<link rel="stylesheet" href="css/home.css?v=launch1">
 <script defer src="js/home.js?v=quick"></script>
-<script defer src="js/build.js?v=guest-prep"></script>
+<script defer src="js/launch.js?v=launch1"></script>
+<script defer src="js/build.js?v=launch1"></script>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -149,6 +150,7 @@ git clone -b LTS https://github.com/GiantVM/GVM-qemu.git</pre>
 <option value="sel4">seL4</option>
 <option value="multikernel" data-zh="Multikernel Linux（仅限 x86）">Multikernel Linux (x86 only)</option>
 </select></label>
+<label><span data-zh="客户机内核">Guest kernel</span><select id="guest-mode"><option value="default" data-zh="系统自带">Distribution</option><option value="custom" data-zh="自定义 Linux">Custom Linux</option></select></label>
 </div>
 <div class="guest-prep" aria-live="polite">
 <div class="guest-heading"><img alt="" width="34" height="34"><h3></h3><a class="guide-link" target="_blank" rel="noopener"></a></div>
@@ -159,14 +161,29 @@ git clone -b LTS https://github.com/GiantVM/GVM-qemu.git</pre>
 <pre id="guest-args"></pre>
 </div>
 </div>
+<div class="prep-links"><a class="guide-link" id="guest-full-link" href="prepare.html#guest-x86-ubuntu" data-zh="查看完整客户机准备指南 →">View the full guest preparation guide →</a>
+<a class="guide-link" id="guest-case" href="prepare.html#guest-x86-ubuntu-custom" data-zh="示例：Ubuntu 系统盘 + 自定义内核 →">Example · Ubuntu disk + custom kernel →</a></div>
 </details>
 <details id="launch-guide">
-<summary><b>04</b><span data-zh="分配 vCPU 并连接两台主机">Split the vCPUs and connect two hosts</span></summary>
-<p data-zh="以下示例使用 TCP。将两台主机的地址按相同顺序填入 iplist，在各自的 QEMU 启动命令中加入对应参数。两端使用相同的客户机内存大小和 vCPU 总数，先启动主机 0。">For TCP, replace the addresses in iplist on both hosts, keeping them in the same order. Add the corresponding options to each QEMU command. Match guest RAM and total vCPUs on both hosts. Start host 0 first.</p>
-<pre># Host 0
--accel kvm -smp 4 -gvm-transport tcp -local-cpu "cpus=2,start=0,iplist=192.0.2.1 192.0.2.2"
-# Host 1
--accel kvm -smp 4 -gvm-transport tcp -local-cpu "cpus=2,start=2,iplist=192.0.2.1 192.0.2.2"</pre>
+<summary><b>04</b><span data-zh="生成启动脚本">Generate launch scripts</span></summary>
+<div class="guest-picker" id="launch-picker">
+<label><span data-zh="处理器架构">Architecture</span><select id="launch-arch"></select></label>
+<label><span data-zh="客户机系统">Guest OS</span><select id="launch-os"></select></label>
+<label><span data-zh="主机数量">Hosts</span><select id="hosts"><option>2</option><option>3</option><option>4</option></select></label>
+<label><span data-zh="通信协议">Transport</span><select id="transport"><option value="tcp">TCP</option><option value="rdma">RDMA</option></select></label>
+<label><span data-zh="客户机内核">Guest kernel</span><select id="launch-mode"><option value="default" data-zh="系统自带">Distribution</option><option value="custom" data-zh="自定义 Linux">Custom Linux</option></select></label>
+</div>
+<div class="guest-prep">
+<p id="topology"></p>
+<div id="addresses" class="guest-picker"></div>
+<p id="ip-error" role="alert" hidden></p>
+<p id="launch-note"></p>
+<div class="script-tools"><div id="host-tabs"></div>
+<button class="guide-link" id="copy-script" data-zh="复制脚本">Copy script</button>
+<a class="guide-link" id="download-script" data-zh="下载 .sh">Download .sh</a></div>
+<pre id="script"></pre>
+<a class="guide-link" id="prepare-link" href="prepare.html" data-zh="检查客户机文件 →">Check guest files →</a>
+</div>
 <p id="guest-verify"></p>
 </details>
 </section>
