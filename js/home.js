@@ -193,10 +193,15 @@ const sources = [
             ['gic.c', 'Route GIC interrupts', 'GIC 中断路由'],
             ['hooks.c', 'Connect Arm KVM to GiantVM', 'Arm KVM 接入点']
         ]],
-        ['arch/riscv/kvm/gvm/', 'RISC-V · Hart startup and interrupts', 'RISC-V · 硬件线程启动与中断', [
-            ['arch.c', 'Route requests to the host running each hart', '将请求送到目标硬件线程所在的主机'],
-            ['hooks.c', 'Start harts, deliver interrupts and flush remote TLBs', '启动硬件线程、投递中断并刷新远端 TLB'],
-            ['irq-message.h', 'Define interrupt requests and replies', '定义中断请求与应答格式']
+        ['arch/riscv/kvm/', 'RISC-V · Guest execution', 'RISC-V · 客户机执行', [
+            ['vcpu_exit.c', 'Restore DSM mappings on G-stage faults during emulation', '模拟指令时处理二阶段缺页，恢复 DSM 映射'],
+            ['vcpu_insn.c', 'Decode trapped instructions such as WFI', '解码 WFI 等陷入 KVM 的指令'],
+            ['vcpu_sbi.c', 'Handle guest SBI calls', '处理客户机 SBI 调用'],
+            ['gvm/', 'Hart startup and interrupts', '硬件线程启动与中断', [
+                ['arch.c', 'Route requests to the host running each hart', '将请求送到目标硬件线程所在的主机'],
+                ['hooks.c', 'Start harts, deliver interrupts and flush remote TLBs', '启动硬件线程、投递中断并刷新远端 TLB'],
+                ['irq-message.h', 'Define interrupt requests and replies', '定义中断请求与应答格式']
+            ]]
         ]]
     ],
     [
