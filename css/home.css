@@ -64,7 +64,6 @@ nav{gap:12px;font-size:14px}.wrap{width:92%}.hero{min-height:0}.actions{gap:15px
 }
 @media(max-width:800px){
 .wrap{width:89%}.bar{height:65px}.brand{font-size:21px}.tools{gap:14px}.github{padding-left:14px;font-size:0;gap:0}
-#menu{display:block;font-size:21px}nav{display:none;position:absolute;top:64px;left:0;right:0;background:white;padding:22px 6%;border-block:1px solid var(--line);align-items:stretch;flex-direction:column}nav.open{display:flex}
 .hero,.detail{grid-template-columns:1fr}.hero{padding:50px 0;gap:15px}.intro p{max-width:560px}h1{font-size:clamp(49px,13vw,85px);margin:22px 0}:lang(zh) h1{font-size:clamp(40px,11vw,74px)}.actions{font-size:15px;gap:20px;margin-top:24px}
 figure{width:min(100%,515px);margin:auto}.block{padding:55px 0}.detail{margin-top:30px;gap:18px}p{font-size:16px}figcaption{gap:10px;font-size:13px}.label{font-size:11px}
 .rows a{grid-template-columns:1fr auto;font-size:17px;gap:8px}.rows small{grid-column:1/-1}.more{gap:16px;font-size:14px}footer .wrap{height:auto;flex-direction:column;align-items:start;gap:16px}
@@ -130,7 +129,7 @@ footer .puzzle{width:46px}
  }
 }
 .institute{text-wrap:balance}
-.institute span:last-child{white-space:nowrap}
+.institute a:last-child{white-space:nowrap}
 footer .institute{max-width:60%;text-align:center}
 @media(max-width:800px){footer .institute{max-width:100%;text-align:left}}
 #platforms{border-block:1px solid var(--line);padding:38px 0;text-align:center}
@@ -204,7 +203,6 @@ a.file-row:after{content:"↗";position:absolute;right:15px;color:var(--blue)}
 }
 
 @media(max-width:520px){.guest-list li{flex-direction:column;text-align:center;gap:7px;padding:12px 4px;font-size:13px}}
-@media(min-width:801px) and (max-width:920px){.github{font-size:0;padding-left:12px}.tools{gap:14px}}
 .guest-list img[src$="sel.svg"]{width:46px}
 .guest-list img[src$="multi.png"]{transform:scale(1.35)}
 
@@ -289,3 +287,74 @@ a.file-row:after{content:"↗";position:absolute;right:15px;color:var(--blue)}
 #host-tabs button{padding:5px 10px;border-radius:7px;font-weight:600;font-size:14px}
 #host-tabs button[aria-pressed=true]{color:white;background:var(--blue)}
 @media(max-width:800px){.prep-links{margin-left:0}}
+#people .isc-logo img{display:block;width:100%;height:auto}
+#people .institute{display:flex;align-items:center;gap:clamp(24px,3vw,42px);font-size:clamp(30px,3vw,42px);vertical-align:top}
+#people .isc-logo{width:clamp(300px,31vw,420px);height:auto;margin:-1.5% -2% -1.5% -2.5%}
+#people .institute a:last-child{padding-left:clamp(24px,3vw,42px);border-left:1px solid #bdcbe2}
+@media(max-width:740px){
+#people .institute{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+#people .isc-logo{width:min(106%,360px);margin:max(-4%,-14px) 0 max(-4%,-14px) max(-5.5%,-19px)}
+#people .institute a:last-child{border:0;padding:0}
+}
+.wechat{display:grid;grid-template-columns:2fr 1fr 1fr;align-items:center;gap:24px;border-top:1px solid var(--line);margin-top:36px;padding-top:40px}
+.wechat h3{font-size:24px;letter-spacing:-.02em}
+.wechat p{margin-top:8px;font-size:15px;color:var(--muted)}
+.wechat a{display:grid;justify-items:center;gap:10px;font-weight:600;font-size:15px}
+.wechat img{width:min(172px,100%);height:auto;border-radius:8px}
+@media(max-width:800px){
+.wechat{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px;padding-top:28px;margin-top:20px}
+.wechat>div{grid-column:1/-1}
+.wechat a{font-size:14px}
+.wechat img{width:min(129px,100%)}
+}
+.brand-pair,.isc-home{display:flex;align-items:center;flex:none}
+.isc-home{margin-left:15px;gap:5px}
+.isc-home::before{content:"";height:26px;border-left:1px solid var(--line)}
+.isc-home img{display:block;width:62px;height:auto;transform:translateY(5%)}
+.isc-home span{font-size:14px;font-weight:650;line-height:1.15;margin-left:-6px}
+.isc-home span:lang(en){width:143px;text-wrap:balance}
+.isc-home span:lang(zh){font-size:16px;white-space:nowrap}
+header nav{gap:17px}
+#lang{white-space:nowrap}
+@media(min-width:801px) and (max-width:1220px){
+.bar nav{gap:12px;font-size:14px}
+.bar .github{font-size:0;gap:0;padding-left:12px}
+.bar .tools{gap:12px}
+}
+@media(max-width:1120px){
+#menu{display:block;font-size:21px}
+nav{display:none;position:absolute;top:100%;left:0;right:0;background:white;padding:22px 6%;border-block:1px solid var(--line);align-items:stretch;flex-direction:column}
+nav.open{display:flex}
+}
+@media(max-width:800px){
+.isc-home{margin-left:10px;gap:2px}
+.isc-home img{width:52px}
+.isc-home::before{height:22px}
+}
+@media(max-width:540px){
+header .bar{width:94%}
+.isc-home span:lang(en){width:125px;font-size:12px}
+.isc-home span:lang(zh){font-size:13px}
+.bar .brand{font-size:19px;gap:5px}
+.bar .brand .puzzle{width:37px}
+.bar .tools{gap:8px;font-size:13px}
+.bar .github{padding-left:8px}
+.bar .guide-link{font-size:12px;max-width:70px;text-align:right}
+.isc-home img{width:46px}
+}
+@media(max-width:435px){
+.bar .brand{font-size:17px;gap:3px}
+.bar .brand .puzzle{width:32px}
+.bar .tools{gap:6px}
+.bar .github{padding-left:6px}
+.isc-home{margin-left:6px}
+.isc-home img{width:39px}
+.isc-home span{margin-left:-4px}
+.isc-home span:lang(en){width:114px;font-size:11px}
+.isc-home span:lang(zh){font-size:11px}
+}
+@media(max-width:370px){
+header .bar{width:95%}
+.isc-home span:lang(en){width:68px}
+.isc-home span:lang(zh){width:56px;white-space:normal}
+}

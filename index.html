@@ -6,14 +6,15 @@
 <title>GiantVM — Distributed virtualization</title>
 <meta name="description" content="Run one unmodified Linux guest across multiple physical hosts with distributed QEMU and KVM.">
 <link rel="icon" href="images/logo.png">
-<link rel="stylesheet" href="css/home.css?v=launch1">
+<link rel="stylesheet" href="css/home.css?v=isc-name">
 <script defer src="js/home.js?v=quick"></script>
 <script defer src="js/launch.js?v=launch1"></script>
 <script defer src="js/build.js?v=launch2"></script>
 </head>
 <body>
 <header><div class="wrap bar">
-<a class="brand" href="#top"><span class="puzzle" aria-hidden="true"><span></span><span></span><span></span><span></span></span>GiantVM</a>
+<div class="brand-pair"><a class="brand" href="#top"><span class="puzzle" aria-hidden="true"><span></span><span></span><span></span><span></span></span>GiantVM</a>
+<a class="isc-home" href="https://sc.sjtu.edu.cn/"><img src="images/isc-mark.svg" width="60" height="56" alt=""><span data-zh="可扩展计算研究所">Institute of Scalable Computing</span></a></div>
 <nav id="nav"><a href="#architecture" data-zh="架构">Architecture</a><a href="#platforms" data-zh="平台">Platforms</a><a href="#start" data-zh="快速开始">Get started</a><a href="#code" data-zh="源代码">Code</a><a href="#teaching" data-zh="教学">Teaching</a><a href="#research" data-zh="研究">Research</a><a href="#people" data-zh="团队">People</a></nav>
 <div class="tools"><button id="lang">中文</button><a class="github" href="https://github.com/GiantVM"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1 1.9 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6a4.6 4.6 0 0 1 1.3-3.2c-.1-.3-.6-1.5.1-3.2 0 0 1-.3 3.3 1.3a11.6 11.6 0 0 1 6 0c2.3-1.6 3.3-1.3 3.3-1.3.7 1.7.2 2.9.1 3.2a4.6 4.6 0 0 1 1.3 3.2c0 4.7-2.8 5.7-5.5 6 .5.4.9 1.1.9 2.2v3.2c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>GitHub ↗</a>
 <button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">☰</button></div></div></header>
@@ -169,10 +170,11 @@ git clone -b LTS https://github.com/GiantVM/GVM-qemu.git</pre>
 <div class="guest-picker" id="launch-picker">
 <label><span data-zh="处理器架构">Architecture</span><select id="launch-arch"></select></label>
 <label><span data-zh="客户机系统">Guest OS</span><select id="launch-os"></select></label>
-<label><span data-zh="主机数量">Hosts</span><select id="hosts"><option>2</option><option>3</option><option>4</option></select></label>
+<label><span data-zh="主机数量">Hosts</span><select id="hosts" aria-describedby="host-scope"><option>2</option><option>3</option><option>4</option></select></label>
 <label><span data-zh="通信协议">Transport</span><select id="transport"><option value="tcp">TCP</option><option value="rdma">RDMA</option></select></label>
 <label><span data-zh="客户机内核">Guest kernel</span><select id="launch-mode"><option value="default" data-zh="系统自带">Distribution</option><option value="custom" data-zh="自定义 Linux">Custom Linux</option></select></label>
 </div>
+<p id="host-scope" data-zh="GiantVM 支持将超过 4 台物理主机聚合为一台虚拟机。当前脚本生成器最多可为 4 台主机生成脚本。">GiantVM can span more than four hosts. This script generator provides examples for up to four hosts.</p>
 <div class="guest-prep">
 <p id="topology"></p>
 <div id="addresses" class="guest-picker"></div>
@@ -218,7 +220,10 @@ git clone -b LTS https://github.com/GiantVM/GVM-qemu.git</pre>
 </section>
 <section class="tint" id="people"><div class="wrap block">
 <div class="label"><i></i><span data-zh="团队">People</span></div>
-<h2><a class="institute" href="https://tcloud.sjtu.edu.cn"><span data-zh="可扩展计算研究所-">Institute of Scalable Computing – </span><span data-zh="TCLOUD团队">TCLOUD Group</span></a></h2>
+<h2 class="institute">
+<a class="isc-logo" href="https://sc.sjtu.edu.cn/"><img src="images/isc.svg" width="400" height="100" alt="可扩展计算研究所 · Institute of Scalable Computing"></a>
+<a href="https://tcloud.sjtu.edu.cn" data-zh="TCLOUD 团队">TCLOUD Group</a>
+</h2>
 <h3 class="team-heading" id="lts-team" data-zh="LTS 开发者">LTS developers</h3>
 <ul class="people" aria-labelledby="lts-team">
 <li id="ZhengweiQi"><img class="portrait" src="images/qizhengwei.jpeg" alt="" loading="lazy"><div><strong><a data-zh="戚正伟教授" href="https://www.cs.sjtu.edu.cn/en/jiaoshiml/qizhengwei.html">Prof. Zhengwei Qi</a></strong><a class="email" href="mailto:qizhwei@sjtu.edu.cn">qizhwei@sjtu.edu.cn</a></div></li>
@@ -244,7 +249,14 @@ git clone -b LTS https://github.com/GiantVM/GVM-qemu.git</pre>
 <li id="WeiyeChen"><span class="portrait" aria-hidden="true">WC</span><div><strong data-zh="陈伟业">Weiye Chen</strong><a class="email" href="mailto:vorringer@sjtu.edu.cn">vorringer@sjtu.edu.cn</a></div></li>
 <li id="ChenggangWu"><img class="portrait" src="images/wuchenggang.png" alt="" loading="lazy"><div><strong data-zh="吴承刚">Chenggang Wu</strong><a class="email" href="mailto:wuchenggang@sjtu.edu.cn">wuchenggang@sjtu.edu.cn</a></div></li>
 <li id="YuxinXiang"><img class="portrait" src="images/xiangyuxin.jpg" alt="" loading="lazy"><div><strong data-zh="项羽心">Yuxin Xiang</strong><a class="email" href="mailto:xiangyuxin@sjtu.edu.cn">xiangyuxin@sjtu.edu.cn</a></div></li>
-</ul></div></section>
+</ul>
+<section class="wechat" aria-labelledby="wechat-heading">
+<div><h3 id="wechat-heading" data-zh="微信公众号">Follow us on WeChat</h3>
+<p data-zh="用微信扫码关注，点击二维码可查看大图。">Scan with WeChat or select a QR code to enlarge it.</p></div>
+<a href="images/wechat-isc.jpg"><img src="images/wechat-isc.jpg" width="430" height="430" loading="lazy" alt=""><span lang="zh">可扩展计算研究所</span></a>
+<a href="images/wechat-riscv.jpg"><img src="images/wechat-riscv.jpg" width="430" height="430" loading="lazy" alt=""><span lang="zh">RISC-V 芯动态</span></a>
+</section>
+</div></section>
 </main>
-<footer><div class="wrap"><a class="brand" href="#top"><span class="puzzle" aria-hidden="true"><span></span><span></span><span></span><span></span></span>GiantVM</a><a class="institute" href="https://tcloud.sjtu.edu.cn"><span data-zh="可扩展计算研究所-">Institute of Scalable Computing – </span><span data-zh="TCLOUD团队">TCLOUD Group</span></a><a href="mailto:qizhwei@sjtu.edu.cn" data-zh="联系我们 ↗">Contact ↗</a></div></footer>
+<footer><div class="wrap"><a class="brand" href="#top"><span class="puzzle" aria-hidden="true"><span></span><span></span><span></span><span></span></span>GiantVM</a><span class="institute"><a href="https://sc.sjtu.edu.cn/" data-zh="可扩展计算研究所">Institute of Scalable Computing</a> – <a href="https://tcloud.sjtu.edu.cn" data-zh="TCLOUD 团队">TCLOUD Group</a></span><a href="mailto:qizhwei@sjtu.edu.cn" data-zh="联系我们 ↗">Contact ↗</a></div></footer>
 </body></html>
